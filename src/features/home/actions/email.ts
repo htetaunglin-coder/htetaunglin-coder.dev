@@ -1,5 +1,6 @@
 "use server";
 
+import * as Sentry from "@sentry/nextjs";
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 import { kv } from "@vercel/kv";
@@ -21,6 +22,23 @@ const ratelimit = new Ratelimit({
 
 type ActionResponse = { success: string } | { error: string };
 
+const SEND_FAILED_MESSAGE = "Failed to send email. Please try again later.";
+const SENTRY_FLUSH_TIMEOUT_MS = 2000;
+
+// These failures are handled, so Sentry never sees them unless we report them.
+// Flush before returning: the serverless function can freeze after the response.
+async function reportContactFailure(
+  stage: "rate-limit" | "config" | "send",
+  error: unknown
+) {
+  console.error(`Contact form failed at ${stage}:`, error);
+  Sentry.captureException(error, {
+    tags: { feature: "contact-form", stage },
+    fingerprint: ["contact-form", stage],
+  });
+  await Sentry.flush(SENTRY_FLUSH_TIMEOUT_MS);
+}
+
 export async function sendEmail(formData: FormData): Promise<ActionResponse> {
   try {
     const headersList = await headers();
@@ -36,8 +54,8 @@ export async function sendEmail(formData: FormData): Promise<ActionResponse> {
       };
     }
   } catch (error) {
-    console.error("Rate limit check failed, allowing request:", error);
-    return { error: "Unable to verify rate limit. Please try again." };
+    // Fail open: a KV outage must not block a real visitor's message.
+    await reportContactFailure("rate-limit", error);
   }
 
   const email = formData.get("email")?.toString().trim();
@@ -47,20 +65,24 @@ export async function sendEmail(formData: FormData): Promise<ActionResponse> {
     return { error: "All fields are required" };
   }
 
-  if (!process.env.RESEND_API_KEY) {
-    return { error: "Missing environment variable: RESEND_API_KEY" };
-  }
+  const apiKey = process.env.RESEND_API_KEY;
+  const toAddress = process.env.RESEND_TO_EMAIL_ADDRESS;
 
-  if (!process.env.RESEND_TO_EMAIL_ADDRESS) {
-    return { error: "Missing environment variable: RESEND_TO_EMAIL_ADDRESS" };
+  if (!(apiKey && toAddress)) {
+    await reportContactFailure(
+      "config",
+      new Error("RESEND_API_KEY or RESEND_TO_EMAIL_ADDRESS is not set")
+    );
+    return { error: SEND_FAILED_MESSAGE };
   }
 
   try {
-    const resend = new Resend(process.env.RESEND_API_KEY);
+    const resend = new Resend(apiKey);
 
-    await resend.emails.send({
+    // Resend returns API errors instead of throwing them.
+    const { error } = await resend.emails.send({
       from: "onboarding@resend.dev",
-      to: process.env.RESEND_TO_EMAIL_ADDRESS,
+      to: toAddress,
       subject: `[Portfolio] New Contact Form Message from ${email}`,
       text: `You received a new message from your portfolio contact form.
 
@@ -73,9 +95,17 @@ ${message}
 Sent via Portfolio Contact Form`,
     });
 
+    if (error) {
+      await reportContactFailure(
+        "send",
+        new Error(`Resend ${error.name}: ${error.message}`)
+      );
+      return { error: SEND_FAILED_MESSAGE };
+    }
+
     return { success: "Email sent successfully" };
   } catch (error) {
-    console.error("Failed to send email:", error);
-    return { error: "Failed to send email. Please try again later." };
+    await reportContactFailure("send", error);
+    return { error: SEND_FAILED_MESSAGE };
   }
 }

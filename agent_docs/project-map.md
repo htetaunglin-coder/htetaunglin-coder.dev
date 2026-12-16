@@ -118,6 +118,7 @@ Architecture and route map for `htetaunglin-coder.dev`. Verified against the cod
 - Contact server action: `src/features/home/actions/email.ts` (`"use server"`)
   - Daily email rate limit per IP: 3, prefix overridable via `KV_RATELIMIT_PREFIX`
   - Sends via Resend; missing `RESEND_API_KEY` / `RESEND_TO_EMAIL_ADDRESS` returns a user-facing error rather than throwing
+  - Every failure (KV, missing config, Resend) goes to Sentry with tag `feature: contact-form` and a `stage` tag. Resend returns errors instead of throwing, so the result's `error` must be checked
 - GitHub contribution graph data: `src/features/home/api/contribution.ts`
 
 ## Content boundary (blog)
