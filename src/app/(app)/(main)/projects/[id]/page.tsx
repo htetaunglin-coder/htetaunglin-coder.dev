@@ -1,12 +1,13 @@
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getCldOgImageUrl } from "next-cloudinary";
 import { StructuredData } from "@/components/structured-data";
 import { GoBackButton } from "@/components/ui/go-back-button";
 import { ProjectDetail } from "@/features/projects/components/project-detail";
 import { PROJECT_DATA } from "@/features/projects/data";
+import { pageMetadata } from "@/lib/page-metadata";
 import { getBreadcrumbStructuredData } from "@/lib/structured-data";
-import { absoluteUrl } from "@/lib/utils";
 
 export function generateStaticParams() {
   return PROJECT_DATA.map((project) => ({
@@ -29,47 +30,18 @@ export async function generateMetadata({
     };
   }
 
-  const pageUrl = absoluteUrl(`/projects/${id}`);
-  const techStackKeywords = project.techStacks.map((tech) => tech.title);
+  const cover =
+    typeof project.cover === "string" ? project.cover : project.cover.light;
 
-  return {
-    title: project.title,
-    description:
-      project.description ||
-      `Learn more about ${project.title}, a project by Htet Aung Lin.`,
-    keywords: [
-      project.title,
-      ...techStackKeywords,
-      "Web Development",
-      "Portfolio Project",
-    ],
-    alternates: {
-      canonical: pageUrl,
+  return pageMetadata({
+    title: `${project.title}: ${project.tagline}`,
+    description: project.contribution ?? project.description,
+    path: `/projects/${id}`,
+    image: {
+      url: getCldOgImageUrl({ src: cover, width: 1200, height: 630 }),
+      alt: `${project.title} preview`,
     },
-    openGraph: {
-      title: `${project.title} | Htet Aung Lin`,
-      description:
-        project.description ||
-        `Learn more about ${project.title}, a project by Htet Aung Lin.`,
-      url: pageUrl,
-      type: "website",
-      images: project.urls?.preview
-        ? [
-            {
-              url: project.urls.preview,
-              alt: project.title,
-            },
-          ]
-        : undefined,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${project.title} | Htet Aung Lin`,
-      description:
-        project.description ||
-        `Learn more about ${project.title}, a project by Htet Aung Lin.`,
-    },
-  };
+  });
 }
 
 const ProjectDetailPage = async ({

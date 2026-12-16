@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url as string),
   title: {
     default: siteConfig.headline,
-    template: `${siteConfig.title} | %s`,
+    template: `%s | ${siteConfig.title}`,
   },
   description: siteConfig.description,
   keywords: siteConfig.keywords,
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.headline,
     description: siteConfig.description,
-    creator: "@htetaunglin_cdr",
+    creator: siteConfig.xHandle,
     images: [
       {
         url: absoluteUrl("/opengraph-image.png"),

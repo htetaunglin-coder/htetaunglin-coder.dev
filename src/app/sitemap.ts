@@ -45,16 +45,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     (project) =>
       ({
         url: url(`/projects/${project.id}`),
-        lastModified: project.timeline.endDate || project.timeline.startDate,
+        lastModified: project.timeline.endDate,
         changeFrequency: "monthly" as const,
         priority: 0.6,
       }) as MetadataRoute.Sitemap[number]
   );
 
+  // Only indexable pages: `/resume` and `/chat` are `noindex`. `lastModified`
+  // appears only where the date is real, because Google ignores it site-wide
+  // once it stops matching the pages.
   return [
     {
       url: url("/"),
-      lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 1,
     },
@@ -74,44 +76,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: url("/projects"),
-      lastModified:
-        projects.length > 0 ? projects[0]?.lastModified : new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     },
     {
       url: url(SKILLS_PAGE.href),
-      lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     },
     {
       url: url(DESIGN_SYSTEM_PAGE.href),
-      lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.5,
     },
     {
       url: url("/about"),
-      lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     },
     {
-      url: url("/resume"),
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.5,
-    },
-    {
-      url: url("/chat"),
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.4,
-    },
-    {
       url: url("/side-quests"),
-      lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.3,
     },

@@ -57,6 +57,8 @@ export type TechStack = {
 export type ProjectItem = {
   id: string;
   title: string;
+  /** Says what the project is in a few words; completes the page title. */
+  tagline: string;
   description: string;
   urls?: {
     github?: string;
@@ -86,6 +88,7 @@ export const PROJECT_DATA: ProjectItem[] = [
   {
     id: "pica-ai-assistant",
     title: "Pica AI Assistant",
+    tagline: "AI Chat Interface for ERP Data",
     description:
       "Pica AI Assistant integrates with your ERP POS system to enhance customer support. It provides real-time chat and product recommendations for medical and supplement sales teams.",
     cover: {
@@ -140,6 +143,7 @@ export const PROJECT_DATA: ProjectItem[] = [
   {
     id: "mijnui",
     title: "MijnUI",
+    tagline: "React and Tailwind Component Library",
     description:
       "MijnUI offers flexible, ready-to-use components for building marketing sites, dashboards, and e-commerce platforms.",
     urls: {
@@ -204,6 +208,7 @@ export const PROJECT_DATA: ProjectItem[] = [
   {
     id: "resizable-layout",
     title: "Resizable Layout",
+    tagline: "Animated, Collapsible React Panels",
     description:
       "A resizable and collapsible layout built with react-resizable-panels. It offers smooth animations, saves panel sizes to cookies, and stays consistent after refresh.",
     urls: {
@@ -259,6 +264,7 @@ export const PROJECT_DATA: ProjectItem[] = [
   {
     id: "cobalt-clone",
     title: "Cobalt Clone",
+    tagline: "Next.js Landing Page",
     description:
       "Cobalt financial tool landing page clone using Next.js, TypewriterEffect, and Framer Motion.",
     urls: {

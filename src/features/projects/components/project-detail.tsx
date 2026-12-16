@@ -25,16 +25,16 @@ const ProjectDetail = ({ project }: { project: ProjectItem }) => {
       </div>
 
       <div>
-        <h2 className="font-semibold text-3xl text-fg-default">
+        <h1 className="font-semibold text-3xl text-fg-default">
           {project.title}
-        </h2>
+        </h1>
         <p className="mt-2 text-fg-tertiary">{project.description}</p>
 
         {project.detail && (
           <>
-            <h3 className="mt-10 font-medium text-fg-default text-xl">
+            <h2 className="mt-10 font-medium text-fg-default text-xl">
               Details
-            </h3>
+            </h2>
             <p className="mt-4">
               <BasicMarkdown className="text-fg-tertiary [&_strong]:font-medium [&_strong]:text-fg-brand">
                 {project.detail}
@@ -47,7 +47,7 @@ const ProjectDetail = ({ project }: { project: ProjectItem }) => {
       <hr />
 
       <div className="flex flex-col gap-2">
-        <h3 className="font-medium">Tech Stacks</h3>
+        <h2 className="font-medium">Tech Stacks</h2>
         <div className="flex flex-wrap items-center gap-2">
           {project.techStacks.map((tech, index) => (
             <Button

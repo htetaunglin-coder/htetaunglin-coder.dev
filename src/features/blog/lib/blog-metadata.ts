@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCldOgImageUrl } from "next-cloudinary";
 import type { Locale } from "@/lib/i18n";
+import { siteConfig } from "@/lib/site-config";
 import { blogSource } from "@/lib/source";
 import { absoluteUrl } from "@/lib/utils";
 import {
@@ -73,7 +74,7 @@ export function postMetadata(locale: Locale, slug: string): Metadata {
       card: "summary_large_image",
       title: blog.title,
       description: blog.description,
-      creator: "@htetaunglin-cdr",
+      creator: siteConfig.xHandle,
       images: [ogImageUrl],
     },
   };
@@ -100,14 +101,24 @@ export function indexMetadata(locale: Locale): Metadata {
       url: indexUrl,
       type: "website",
       locale: OG_LOCALE[locale],
+      images: [SITE_IMAGE],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: socialTitle,
       description: BLOG_INTRO,
+      creator: siteConfig.xHandle,
+      images: [SITE_IMAGE],
     },
   };
 }
+
+const SITE_IMAGE = {
+  url: absoluteUrl("/opengraph-image.png"),
+  width: 1200,
+  height: 630,
+  alt: siteConfig.name,
+};
 
 /**
  * English titles for both, matching the chrome each index actually renders — a

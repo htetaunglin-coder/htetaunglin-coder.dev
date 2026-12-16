@@ -55,7 +55,7 @@ const About = () => (
           key={section.id}
         >
           <div className="flex flex-wrap items-end justify-between gap-4 sm:gap-0">
-            <Title>{section.title}</Title>
+            <Title as={index === 0 ? "h1" : "h2"}>{section.title}</Title>
             {index === 0 && (
               <CloudinaryImage
                 alt="Htet Aung Lin Profile"
@@ -141,18 +141,20 @@ export { About };
 /* -------------------------------------------------------------------------- */
 
 const Title = ({
+  as: Heading = "h2",
   children,
   className,
 }: {
+  as?: "h1" | "h2";
   children: React.ReactNode;
   className?: string;
 }) => (
-  <h1
+  <Heading
     className={cn(
       "font-gloria-hallelujah font-medium text-3xl text-fg-tertiary/20 italic tracking-normal tracking-tighter sm:text-4xl md:text-5xl dark:text-fg-tertiary/15",
       className
     )}
   >
     {children}
-  </h1>
+  </Heading>
 );

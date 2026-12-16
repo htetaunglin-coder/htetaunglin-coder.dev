@@ -5,29 +5,15 @@ import { DashedDivider } from "@/components/decorations/dashed-divider";
 import { PageHeroImage } from "@/components/page-hero-image";
 import { ProjectShowcase } from "@/features/projects/components/project-showcase";
 import { PROJECT_DATA } from "@/features/projects/data";
-import { absoluteUrl, cn } from "@/lib/utils";
+import { pageMetadata } from "@/lib/page-metadata";
+import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Projects",
+export const metadata: Metadata = pageMetadata({
+  title: "React and Next.js Projects",
   description:
     "Real things I've shipped, and a few things I built just because the problem wouldn't leave me alone.",
-  alternates: {
-    canonical: absoluteUrl("/projects"),
-  },
-  openGraph: {
-    title: "Projects | Htet Aung Lin",
-    description:
-      "Real things I've shipped, and a few things I built just because the problem wouldn't leave me alone.",
-    url: absoluteUrl("/projects"),
-    type: "website",
-  },
-  twitter: {
-    card: "summary",
-    title: "Projects | Htet Aung Lin",
-    description:
-      "Real things I've shipped, and a few things I built just because the problem wouldn't leave me alone.",
-  },
-};
+  path: "/projects",
+});
 
 type ProjectYearFilter = "all" | "before-2025" | "2025" | "2026";
 

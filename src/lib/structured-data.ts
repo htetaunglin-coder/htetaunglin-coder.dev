@@ -1,15 +1,26 @@
+import { getCldImageUrl } from "next-cloudinary";
 import { siteConfig } from "@/lib/site-config";
 import { absoluteUrl } from "@/lib/utils";
 
 export type PersonStructuredData = {
   "@context": "https://schema.org";
   "@type": "Person";
+  "@id": string;
   name: string;
+  alternateName?: string;
   url: string;
   image?: string;
   jobTitle?: string;
   sameAs?: string[];
   description?: string;
+  knowsAbout?: string[];
+};
+
+export type ProfilePageStructuredData = {
+  "@context": "https://schema.org";
+  "@type": "ProfilePage";
+  url: string;
+  mainEntity: PersonStructuredData;
 };
 
 export type WebSiteStructuredData = {
@@ -69,10 +80,21 @@ export function getPersonStructuredData(): PersonStructuredData {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": absoluteUrl("/#person"),
     name: siteConfig.title,
+    alternateName: "Kelvin",
     url: siteConfig.url as string,
+    image: getCldImageUrl({ src: "htet_aung_lin.jpg", width: 800 }),
     jobTitle: "Frontend Engineer",
     description: siteConfig.description,
+    knowsAbout: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Design systems",
+      "AI chat interfaces",
+      "AI agents",
+    ],
     sameAs: [
       "https://github.com/htetaunglin-coder",
       "https://www.linkedin.com/in/htetaunglin-coder",
@@ -80,6 +102,15 @@ export function getPersonStructuredData(): PersonStructuredData {
       "https://x.com/htetaunglin_cdr",
       "https://www.facebook.com/htetaunglin.coder",
     ],
+  };
+}
+
+export function getProfilePageStructuredData(): ProfilePageStructuredData {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: absoluteUrl("/about"),
+    mainEntity: getPersonStructuredData(),
   };
 }
 

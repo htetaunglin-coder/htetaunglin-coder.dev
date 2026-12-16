@@ -20,5 +20,6 @@ export const siteConfig = {
     "UI Developer",
   ],
   url: appUrl,
+  xHandle: "@htetaunglin_cdr",
   googleSiteVerificationId: process.env.GOOGLE_SITE_VERIFICATION_ID || "",
 };

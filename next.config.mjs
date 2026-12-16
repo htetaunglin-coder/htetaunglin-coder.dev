@@ -15,6 +15,13 @@ const nextConfig = {
   // Skills have no detail page any more. Shared links land on the list.
   redirects: () => [
     { source: "/skills/:slug", destination: "/skills", permanent: true },
+    // Shared on Facebook, but no post has this address. Temporary so the slug
+    // stays free for a real post.
+    {
+      source: "/blog/the-way-that-i-am",
+      destination: "/blog",
+      permanent: false,
+    },
   ],
 };
 
