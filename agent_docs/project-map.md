@@ -157,6 +157,7 @@ Architecture and route map for `htetaunglin-coder.dev`. Verified against the cod
 - Site config: `src/lib/site-config.ts` (`appUrl` falls back to `http://localhost:3000`)
 - Global metadata/OG: `src/app/layout.tsx`; JSON-LD helpers in `src/lib/structured-data.ts`
 - Sitemap/robots: `src/app/sitemap.ts`, `src/app/robots.ts`
+- `llms.txt`: `src/app/llms.txt/route.ts`, static. Projects, published skills and English posts come from their data files; the About block is written by hand, so update it when the role changes
 
 ## i18n status
 

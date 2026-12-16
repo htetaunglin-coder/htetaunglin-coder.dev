@@ -77,6 +77,8 @@ export type ProjectItem = {
     status: "on_going" | "completed";
   };
   techStacks: TechStack[];
+  /** What I did, in first person. `llms.txt` lists only projects that have it. */
+  contribution?: string;
   detail: string;
 };
 
@@ -130,6 +132,8 @@ export const PROJECT_DATA: ProjectItem[] = [
       { icon: Icons.mijnui, iconSize: "md", title: "MijnUI" },
       { icon: Icons.framerMotion, iconSize: "md", title: "Framer Motion" },
     ],
+    contribution:
+      "I built the chat frontend in Next.js for an assistant that lets teams talk to their ERP data: message streaming, charts and product cards in the chat, and auth token rotation.",
     detail:
       "Pica AI Assistant is a chat app that connects with ERP systems to make customer support and sales conversations faster and easier. The main goal is to let users **talk directly with their data**, from checking revenue to getting product suggestions.\n\nThe chat supports **charts, images, product cards**, and **documents**, making it more visual and interactive.\n\nI built the **frontend with Next.js**, designed the chat interface, and implemented **message streaming and AI responses**.\n\nSince both **authentication and AI requests** are managed by an external API, I wrote my own **auth token rotation and streaming logic** using Zustand for state management.\n\nWhen I worked on it, it was in **beta**, with features like agent chat and file uploads built but not yet released.",
   },
@@ -192,6 +196,8 @@ export const PROJECT_DATA: ProjectItem[] = [
       { icon: Icons.storybook, iconSize: "md", title: "Storybook" },
       { icon: Icons.fumadocs, iconSize: "sm", title: "Fumadocs" },
     ],
+    contribution:
+      "I built the React and Tailwind version of this component library: 25+ accessible components on Radix primitives, with flexible variants and an unstyled mode. Used in Pica AI Assistant.",
     detail:
       "MijnUI is a component library made for teams to build consistent interfaces faster. It started as a shared collection for internal projects and later became a standalone library.\n\nMijnUI can be used as an **npm package** or copied directly into a project. It focuses on **flexible variants and customization**, with **per-element className props** and an **unstyled mode** for full control.\n\nI developed the **React and Tailwind version**, while the Laravel version is still in progress. MijnUI uses **Radix primitives** and a **compound component design** for flexibility.\n\nCurrently, it includes over **25 essential components** like inputs, selects, dialogs, tabs, and accordions. The **copy-paste** option is stable for production use, while the npm package is still in beta.\n\nWe already use MijnUI in **Pica AI Assistant** and **PDF template editor** projects.",
   },
@@ -245,6 +251,8 @@ export const PROJECT_DATA: ProjectItem[] = [
       { icon: Icons.typescript, iconSize: "md", title: "Typescript" },
       { icon: Icons.tailwindcss, iconSize: "lg", title: "Tailwind CSS" },
     ],
+    contribution:
+      "I built this open-source layout: collapsible, animated panels that keep their size after a refresh, render on the server without hydration mismatches, and install with the shadcn CLI.",
     detail:
       "This layout shows how to build **collapsible, animated panels** that remember their size and state. It helps developers struggling with **react-resizable-panels** animations.\n\nIt uses **server-side rendering** to avoid hydration mismatches and stores panel sizes in **cookies** for persistence. Panels are collapsible and controllable from anywhere in the tree.\n\nThe code is **open source** and can be installed via the **shadcn CLI**. It's well-documented and ready for reuse in other projects.",
   },
