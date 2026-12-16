@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Htet Aung Lin", url: siteConfig.url as string }],
   metadataBase: new URL(siteConfig.url as string),
   title: {
-    default: siteConfig.title,
+    default: siteConfig.headline,
     template: `${siteConfig.title} | %s`,
   },
   description: siteConfig.description,
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     url: absoluteUrl("/"),
-    title: siteConfig.title,
+    title: siteConfig.headline,
     description: siteConfig.description,
     siteName: siteConfig.name,
     locale: "en_US",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.title,
+    title: siteConfig.headline,
     description: siteConfig.description,
     creator: "@htetaunglin_cdr",
     images: [

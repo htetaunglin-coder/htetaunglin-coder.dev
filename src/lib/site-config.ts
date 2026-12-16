@@ -4,8 +4,10 @@ export const appUrl =
 export const siteConfig = {
   name: "Htet Aung Lin (Kelvin)",
   title: "Htet Aung Lin",
+  headline:
+    "Htet Aung Lin (Kelvin) | Remote Frontend Engineer, React & Next.js",
   description:
-    "Frontend engineer. I build front ends that look great and last, fast, with AI agents. I care about the people I build with as much as the product.",
+    "I design in code and ship AI agents, chat interfaces and design systems with React and Next.js. I appreciate good products and kind people.",
   keywords: [
     "Htet Aung Lin",
     "Frontend Engineer",
