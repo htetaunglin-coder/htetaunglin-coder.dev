@@ -33,7 +33,8 @@ export const BlogIndexView = ({ locale, category }: BlogIndexViewProps) => {
     // A draft is unpublished. Listing one here would hand a crawler a followed
     // link straight to a page that asks not to be indexed. Drafts stay
     // reachable at their own URL.
-    .filter((post) => !post.data.draft);
+    .filter((post) => !post.data.draft)
+    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
   const basePath = localeBlogPath(locale);
   const activeCategory = normalizeCategoryFilter(category);

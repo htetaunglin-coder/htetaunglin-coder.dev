@@ -1,0 +1,309 @@
+---
+title: "How I Did Product Discovery for Seikku, and the Test My Own Idea Lost"
+author: Htet Aung Lin
+description: "I save a lot of design references and can never find them when I build. The boards, the 91 ideas and the tests behind Seikku, and how the product changed because of them."
+image: { url: "photo-1628613637233-6637a1b97895_z79dco.jpg", author_name: "Rach Teo", author_link: "https://unsplash.com/@rachteo", banner: { zoom: 0.8, position: 0 } }
+date: 2026-12-17
+tags: ["product discovery", "design engineering", "ai agents", "seikku"]
+series: [technology]
+---
+
+I save a lot of design references, like bookmarks on X, pins on Pinterest, and pages in my browser. But when it's time to build something and I need one of them, I can't find it.
+
+This happened to me over and over again, so I started building a tool for it. It's called Seikku. The name comes from the Burmese word စိတ်ကူး, which means idea or imagination.
+
+The short version:
+
+- I started with "help me find the references I saved".
+- I ended up with "show me a few versions of a section inside my real page, so I can pick one".
+- I ran one blind test, and a version built without my references won.
+- Along the way, I also collected 26 stories that other people had posted in public.
+
+<YoutubeIframe
+  src="https://youtu.be/tUfWcTgpzbo"
+  title="Seikku landing page demo"
+/>
+
+Finding your references is only half of the problem, and I made [a short video about that part](https://youtube.com/shorts/XiUZib2XdxQ). The other half is building with them. I haven't made a video about that yet.
+
+## Starting with the outcome
+
+I worked through all of this with an AI agent, on Excalidraw boards. I already had ideas for features on day one, but I wanted to start with the result I was after. So I put my ideas on a "later" list and wrote this down first:
+
+> Increase the number of times front-end developers and designers use a saved link in their work when they need inspiration they saved earlier.
+
+It's a long sentence, but it gave me something I could count. Every time I needed a reference, I could ask myself if I used one that I had saved or not.
+
+## Drawing what I think happens
+
+Next I drew how I save and look for inspiration, from the moment I bookmark something to the moment I use it or give up.
+
+<ExcalidrawBoard
+  basePath="/blog/seikku-discovery/experience-map"
+  title="Experience map: how I save and look for inspiration"
+  alt="Experience map with five moments: save, time passes, a task arrives, find, and result. The find part has the most branches and dead ends."
+  previewWidth={4821}
+  previewHeight={1575}
+>
+
+1. Save. During short breaks, after long work, or while eating, I browse X, YouTube, Facebook, GitHub and Instagram. I save with one click, with no label and no folder. My saves end up in many places, and no place has all of them.
+2. Time passes. After days or weeks I forget what I saved and where.
+3. A task arrives. It can be a work task, a co-worker who needs UI help, or a side project. For new UI or a big change, I want to see examples first.
+4. Find, path A. I don't remember saving anything, so I search fresh on Google, X, ChatGPT or with an AI agent.
+5. Find, path B. I remember, but it is too hard, so I skip it.
+6. Find, path C. I try. If I know the platform, I open its saves. If not, I check every place one by one, which is slow and drains my energy. The last thing I try is to export my browser bookmarks and ask AI, but that only covers bookmarks.
+7. Result. I use a new link, I use a saved link (the outcome I count), or I give up and continue with what I have.
+
+</ExcalidrawBoard>
+
+Saving takes one click, but finding has three different paths, and most of the red boxes are there.
+
+But the map was still a guess, so I needed a real story to check it.
+
+## Checking it with one real story
+
+I had just built the analytics page on this site. So I had the agent interview me about it, step by step: what I did first, what I opened, how I felt.
+
+<ExcalidrawBoard
+  basePath="/blog/seikku-discovery/interview"
+  title="Interview snapshot: building my analytics page"
+  alt="Interview snapshot in two parts. Part 1, charts: a saved link found in 5 to 10 minutes. Part 2, world map: a page that was never saved, found after about 30 minutes."
+  previewWidth={3120}
+  previewHeight={1048}
+>
+
+Part 1, charts. Saved, found in 5 to 10 minutes.
+
+1. I see a new chart library in an X post at home.
+2. I start my analytics page, and the AI agent builds the first version with no references.
+3. I remember a library with beautiful charts. I know how it looks, not its URL.
+4. I export my Firefox bookmarks, and the AI agent ranks the links.
+5. I open about 3 links, and I remember the right one at once when I see it.
+6. I give the AI the image and the code. One saved link used.
+
+Part 2, world map. Not saved, found in about 30 minutes.
+
+1. I need a UI for visitors by country. I saw one in someone's portfolio but did not save it.
+2. I search X for "world map UI". Nothing is relevant.
+3. I ask the AI agent to search my bookmarks again. It gives about 5 links, and 2 are useful, but not the one I wanted.
+4. I hunt for the portfolio by hand and find it.
+5. I give the AI 3 screenshots, 2 saved and 1 from the portfolio. It makes 4 to 5 variants and I pick number 3.
+
+</ExcalidrawBoard>
+
+The charts were easy because I had saved the library, and I found it in 5 to 10 minutes.
+
+The world map was harder. I had seen a good one on someone's portfolio but I never saved it, so it took me around 30 minutes to find it again. This is the line I kept from the interview:
+
+> I was shaking my knee, opening lots of tabs, just trying to find it.
+
+It also showed me where my map was wrong. On the map, exporting my bookmarks and asking AI was the last thing I try, but in the real story it was the first thing I did.
+
+## Turning the problems into a tree
+
+From the map, the story and my old chats, I wrote down every need and pain I could find, 25 in total. I merged some, set some aside, and grouped the 18 that stayed by the moment they happen.
+
+<ExcalidrawBoard
+  basePath="/blog/seikku-discovery/opportunity-tree"
+  title="Opportunity tree: my needs, grouped by moment"
+  alt="Opportunity tree with the outcome at the top and five moments below it. Find has 11 items, far more than the others."
+  previewWidth={2017}
+  previewHeight={1767}
+>
+
+The outcome at the top: increase the number of times front-end developers and designers use a saved link in their work when they need inspiration they saved earlier.
+
+- Save (3). Sorting is extra effort. My saves end up in many places. When a link moves from X to my browser, I lose the post text and the image.
+- Time passes (1). I forget what I saved and where, so I search fresh.
+- Task arrives (1). When I start UI work, I want examples first.
+- Find (11), where. I can't get all my saves at once, I must export my bookmarks again for every search, finding a save is too hard so I skip it, I don't know which platform it is on, export plus AI covers only bookmarks, and in a rush I skip X, GitHub and Reddit.
+- Find, judging. Results don't tell me which link is the one, a long list drains me, and I need to find a save by how it looks, not by its name.
+- Find, quality. My saved links don't satisfy me, and even when I find the one I remember, I keep comparing.
+- Result (2). I search for a long time and still can't find a link I know I saved. When I give up, I still need something to work with.
+
+</ExcalidrawBoard>
+
+Most of them were under FIND, so I went there first. Then I compared the branches by how often the problem happens, what tools already exist for it, whether it fits me, and how much it hurts.
+
+<ExcalidrawBoard
+  basePath="/blog/seikku-discovery/prioritize"
+  title="Comparing the branches"
+  alt="Two comparison tables. Where wins three of four lenses. Then options A and B tie two to two, and B is picked."
+  previewWidth={1653}
+  previewHeight={1139}
+>
+
+The path I chose: use saved links more, then Find, then Where, then "my saves are not in my AI tool".
+
+Level 1, the three parts of Find. Where wins 3 of 4 lenses.
+
+- Where (can't find where my link is). More on sizing, less on market because it is crowded, more on company (me), more on customer.
+- Judging (can't tell which link is the one). Less on sizing, same or more on market, same on company, less on customer.
+- Quality (saves are not good enough). Less on all four.
+
+Level 2, inside Where. A 2-2 tie, and I picked B.
+
+- A (saves are spread, can't search all at once). More on sizing, less on market, same on company, more on customer.
+- B (saves are not in my AI tool). Less on sizing, more on market, more on company, same on customer.
+
+Why B: it fits my no-server rule, the market has a gap, and my story started in the AI tool. The risk is a smaller group, and I can switch to A if B fails.
+
+</ExcalidrawBoard>
+
+The last round was a 2-2 tie, and this is the one I picked:
+
+> I start my search in my AI tool, but my saves are not there.
+
+Fewer people have this problem, but there were also only a few tools trying to solve it, and it was how I worked in that story.
+
+## From 71 ideas to three
+
+I didn't want to use only my own story for this part, so I also collected 26 stories that other people had posted in public. Then I came up with 71 ideas for that one problem, some from me and some from the agent. We filtered them, voted, and kept three that were different enough from each other.
+
+<ExcalidrawBoard
+  basePath="/blog/seikku-discovery/solutions"
+  title="The three ideas I kept"
+  alt="Solution board with three options: A, a collector that gathers saves into a folder. B, save what I paste while I search. C, a plain folder and one line of instructions."
+  previewWidth={3120}
+  previewHeight={1189}
+>
+
+The target: I start my search in my AI tool, but my saves (links and images) are not there.
+
+- A. Collector, 12 ideas. A tool collects my saves into a local folder. I gave it 4 votes, Claude gave it none.
+- B. Save where I search, 3 ideas. The AI keeps what I paste and praise, and "forget that" removes a wrong save. I gave it no votes, Claude gave it 2.
+- C. Smallest version, 3 ideas. A plain folder and 1 line in AGENTS.md, with no tool. I gave it no votes, Claude gave it 1.
+- Shared layer, 20 ideas. How the agent reads, what is kept for each save, how it searches, and images and sources. A, B and C all use these.
+- Not now. Live fetch is waiting, and one-key paste is dropped.
+
+</ExcalidrawBoard>
+
+- A. Collector: a tool gathers all my saves into one local folder.
+- B. Save where I search: the agent keeps what I paste and like.
+- C. The smallest version: a plain folder and one line in the agent's instructions. There is no tool to build here.
+
+For each one, I listed what must be true for it to work: 33 things for A, 29 for B, and 29 for C. Then I looked for the ones that matter the most and have the weakest evidence, because those are the ones to test first.
+
+## Testing the smallest one
+
+I started with C because it cost almost nothing. I wrote the pass marks before the test (for four of the five checks), so I couldn't change my mind after seeing the results. Then I used it on a real project.
+
+<ExcalidrawBoard
+  basePath="/blog/seikku-discovery/test"
+  title="The test of option C"
+  alt="Test board for option C with five assumptions, their pass marks and results. Three look good, two fail, and a new opportunity comes out of it."
+  previewWidth={2360}
+  previewHeight={1460}
+>
+
+Solution C is an inspiration folder, a screenshot key, a right-click save, and 1 line in CLAUDE.md. Five things must be true for it to work:
+
+1. I ask Claude Code for my saves. Pass mark: 3 of 5 tasks. Result: yes, in 1 of 1. A signal.
+2. A save is used in the build. Pass mark: 2 of 5 tasks. Result: yes, in 1 of 1. A signal.
+3. I keep using the key and right-click save. Pass mark: 5 or more key shots, and still used in the last task. Result: 6 key shots and 25 right-click saves. Pass.
+4. The saves I add by hand are enough. Pass mark: X or bookmarks needed in at most 1 of 5 tasks. Result: needed 3 or more times in task 1 alone. Fails.
+5. The agent finds the right saves with no index. No pass mark set. Result: "AI won't give me the thing I really love." Against.
+
+My decision on October 28: keep C because it works and costs nothing, but C alone is not enough. The test also led to a new opportunity: when I have many saves, I can't find the ones that match the feeling I want.
+
+</ExcalidrawBoard>
+
+I planned five tasks and stopped after one. Two of the five assumptions had already failed in that first task:
+
+- The folder was not enough, because my best references were still in X and my bookmarks.
+- The agent could not pick for me. I wrote down: "AI won't give me the thing I really love."
+
+That second one changed how I think about the whole product. I should be the one who picks, and the AI should do the building. So I drew a bigger version that pulls everything into one place and lets me do the picking.
+
+<ExcalidrawBoard
+  basePath="/blog/seikku-discovery/mvp"
+  title="The bigger version"
+  alt="Board for the combined version in four steps: save, arrive, look, then pick and build."
+  previewWidth={2724}
+  previewHeight={1089}
+>
+
+1. Save. I save by hand with a screenshot key or a right-click. New: a key for a screen video of a hover or motion.
+2. Arrive. The tool imports X bookmarks, Pinterest pins, browser bookmarks and GitHub stars. iPhone screenshots come later. Everything goes into one folder, and each save is a picture or video with one note.
+3. Look. I make a draft and variants first, then I look for saves. I can browse a gallery, ask for more like the 3 saves I point at, or ask Claude by name or memory.
+4. Pick and build. I pick the exact saves, Claude builds variants from them, I mix them, sleep on it and pick one. Then Claude writes on each save why it was used, so the next search finds it with its reason.
+
+</ExcalidrawBoard>
+
+## What was still missing
+
+Before building that, I tried tools that already exist on my own saves. They passed two of the four groups of checks. Syncing from X didn't work, but they were good enough at finding things, so I closed that part.
+
+And I still wasn't happy with what I built. Even when I had the references, the result didn't feel like them. I looked for other people with the same problem, and found 11 specific stories in public. In many of them the AI took the general idea of a reference and lost the small details. About 5 others disagreed, and some of those said screenshots work well for them.
+
+So I went back to the tree, picked that as the new target, and came up with 20 more ideas, which makes 91 in total. A few days later I picked this as the next target, and it's what Seikku is built on now:
+
+> I can't judge a variant until I see it in my actual page.
+
+A screenshot or a separate preview doesn't tell me enough, because I need to see it with my own fonts and spacing and the other sections around it.
+
+So I built a small bar that sits at the bottom of my page while I develop. The agent writes a few versions of a section, I flip through them in the real page, and I accept the one I want.
+
+## The test my own idea lost
+
+At this point I was sure that versions built from the references I picked would be better than versions built without them. That's the reason I save things in the first place.
+
+So I ran a blind test with two versions from my picks and two without. The names were shuffled, so I didn't know which was which, and I ended up choosing one that was made without my picks.
+
+That was only one section, so it doesn't prove much. To understand it better, I had an agent go back through every round I had done so far: 5 rounds and 56 variants. In the 4 rounds where both kinds competed, my picks won once.
+
+But it also showed me why:
+
+- In 18 of the 21 variants made from my picks, one of my own rules had removed the exact part I liked.
+- In 11 of the 21, nobody had said which part I liked. I picked an image, and the agent had to guess.
+
+So I don't think it was a fair test of my references, because most of the time the agent didn't use the part I liked.
+
+<ExcalidrawBoard
+  basePath="/blog/seikku-discovery/flow"
+  title="The full Seikku loop"
+  alt="The full Seikku loop in nine steps. The step where the agent turns picks into variants is marked in red as the problem to solve."
+  previewWidth={3120}
+  previewHeight={1104}
+>
+
+One loop: my saves, then variants in my real page, then my choice, then a taste memory.
+
+1. Collect. A folder and X bookmarks.
+2. Index. 598 saves, with 3 frames for each video.
+3. Ask. My task becomes 1 to 3 search questions.
+4. Board. I mark saves as Good or Closest and add notes.
+5. Read. The agent reads every pick.
+6. Generate. The agent turns picks into 3 to 4 variants. This is marked in red as the problem to solve, with 0 of 3 wins.
+7. Show. The live bar shows one variant at a time in my page.
+8. Judge. I press Accept, None fit, or Keep with a note.
+9. Learn. Every press adds one line to the taste memory in DESIGN.md.
+
+Steps 1 to 5 were experimental, and steps 7 to 9 were the core of the first version.
+
+</ExcalidrawBoard>
+
+The red box is the step that didn't work yet, and the "0 of 3" on it was my count before I looked at all the rounds.
+
+After that I removed the rule, and now when I pick a reference I can draw a box around the part I mean and leave a note. I haven't run the blind test again since then, so I can't tell you yet if my picks would win.
+
+## What changed
+
+|                  | Before                         | Now                                         |
+| ---------------- | ------------------------------ | ------------------------------------------- |
+| **Promise**      | Find the references you saved  | Creativity on demand, in your real page     |
+| **Main part**    | Search                         | The bar that shows variants in your page    |
+| **My references** | The whole product             | Optional, and still experimental            |
+| **Who picks**    | The agent finds the right one  | I pick, the agent builds                    |
+
+When I went back through my notes, I counted 26 decisions that I later changed. All 26 were made in the first month or so, and it was much cheaper to change them on a board than in a finished product.
+
+## What I would do differently
+
+I stopped my tests early. I did one task out of five, and one section out of three. It helped me move fast, but I can't say those results prove anything yet.
+
+## What's next
+
+After the launch, I want to talk to more developers, hear what they think about Seikku, and improve it from there. I'm sure some of these boards will change again after that, and I'll keep adding to this post when they do.
+
+_The process I followed is based on [Continuous Discovery Habits](https://www.producttalk.org/continuous-discovery-habits/) by Teresa Torres._

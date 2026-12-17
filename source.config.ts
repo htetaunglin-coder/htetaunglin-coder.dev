@@ -25,6 +25,12 @@ export const blog = defineCollections({
       url: z.string(),
       author_name: z.string(),
       author_link: z.url(),
+      banner: z
+        .object({
+          zoom: z.number().min(0.4).max(1).default(1),
+          position: z.number().min(0).max(100).default(100),
+        })
+        .prefault({}),
     }),
     draft: z.boolean().optional().default(false),
     series: z

@@ -10,6 +10,7 @@ import { YoutubeIframe } from "@/components/youtube-iframe";
 import { cn } from "@/lib/utils";
 import { BannerPrompt } from "./banner-prompt/banner-prompt";
 import { BannerShowcase } from "./banner-showcase";
+import { ExcalidrawBoard } from "./excalidraw-board";
 
 export function getMDXComponents(components?: MDXComponents): MDXComponents {
   return {
@@ -19,6 +20,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     YoutubeIframe,
     BannerShowcase,
     BannerPrompt,
+    ExcalidrawBoard,
     a: NavLink,
     Accordions,
     Accordion,

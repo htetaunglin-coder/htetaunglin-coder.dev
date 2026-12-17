@@ -6,6 +6,7 @@ import {
   DocsTitle,
 } from "fumadocs-ui/page";
 import { Calendar } from "lucide-react";
+import type { CSSProperties } from "react";
 import { CloudinaryImage } from "@/components/cloudinary-image";
 import { Comment } from "@/components/comment";
 import { Footer } from "@/components/footer";
@@ -35,6 +36,7 @@ type BlogPostViewProps = {
 
 export const BlogPostView = ({ post, locale }: BlogPostViewProps) => {
   const Mdx = post.data.body;
+  const { banner } = post.data.image;
   const strings = BLOG_STRINGS[locale];
   const isBurmese = locale === "my";
 
@@ -74,17 +76,29 @@ export const BlogPostView = ({ post, locale }: BlogPostViewProps) => {
       <main className="blog__container">
         <div>
           <figure className="pointer-events-none absolute top-0 left-0 z-[-1] h-[16rem] w-full overflow-hidden">
-            <div className="absolute inset-0 z-[-1]">
+            <div
+              className={cn(
+                "-translate-x-1/2 absolute inset-y-0 left-1/2 z-[-1] w-full md:w-(--banner-width)",
+                banner.zoom < 1 &&
+                  "md:[mask-image:linear-gradient(to_right,transparent,#000_20%,#000_80%,transparent)]"
+              )}
+              style={
+                { "--banner-width": `${banner.zoom * 100}%` } as CSSProperties
+              }
+            >
               <CloudinaryImage
                 alt={post.data.title}
-                className="object-cover object-bottom"
+                className="object-cover"
                 data-nimg={1}
                 decoding="async"
                 fetchPriority="high"
                 fill
                 loading="eager"
                 src={post.data.image.url}
-                style={{ color: "transparent" }}
+                style={{
+                  color: "transparent",
+                  objectPosition: `50% ${banner.position}%`,
+                }}
                 title={post.data.title}
               />
             </div>

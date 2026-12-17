@@ -28,6 +28,7 @@
     "@ai-sdk/google": "^3.0.58",
     "@ai-sdk/groq": "^3.0.33",
     "@ai-sdk/react": "^3.0.148",
+    "@excalidraw/excalidraw": "0.18.1",
     "@giscus/react": "^3.1.0",
     "@hookform/resolvers": "^5.2.2",
     "@icons-pack/react-simple-icons": "^13.8.0",
