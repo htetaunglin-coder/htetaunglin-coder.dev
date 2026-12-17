@@ -96,9 +96,9 @@ It is clear and easy to read.
 
 But we call this **JSX**, not **HTML**.
 
-Also, the browser cannot understand JSX. it only understands normal JavaScript.
+Also, the browser cannot understand JSX. It only understands normal JavaScript.
 
-So React automatically **converts (compiles)** JSX into normal JavaScript.
+So before our code reaches the browser, a build tool like Babel or SWC **converts (compiles)** JSX into normal JavaScript.
 
 For example:
 
@@ -106,7 +106,7 @@ For example:
 const element = <h1 className="title">This is JSX!</h1>;
 ```
 
-React converts this into:
+This becomes:
 
 ```javascript
 const element = React.createElement(
@@ -116,9 +116,11 @@ const element = React.createElement(
 );
 ```
 
-React creates a function call, and this function returns a **Virtual DOM node**, also known as a **React Element**, which is just a JavaScript object.
+So our JSX is now a function call, and this function returns a **Virtual DOM node**, also known as a **React Element**, which is just a JavaScript object.
 
 So JSX is basically a shortcut that helps us write UI in a simple and clean way, instead of manually calling `React.createElement()` every time.
+
+> Newer projects compile JSX to a function called `jsx()` instead of `React.createElement()`. The idea is the same, both of them return a React Element, so I'll keep using `React.createElement()` in this blog.
 
 ### What is a React Element?
 
@@ -127,10 +129,10 @@ We already saw that JSX is converted into `React.createElement()`. And that func
 For example, if we write:
 
 ```jsx
-const heading = <h1 className="title">This is JSX!</h1>;
+const element = <h1 className="title">This is JSX!</h1>;
 ```
 
-React turns it into:
+It turns into:
 
 ```javascript
 const element = React.createElement(
@@ -140,7 +142,7 @@ const element = React.createElement(
 );
 ```
 
-And if we log this function, we will see something like this:
+And if we log `element`, we will see something like this:
 
 ```javascript
 {
@@ -165,7 +167,7 @@ So for the example above,
 
 the type is -> `h1`, and
 
-the props are -> `{ className: "title", children: "Hello World" }`.
+the props are -> `{ className: "title", children: "This is JSX!" }`.
 
 ### What is a React Component?
 
@@ -185,7 +187,7 @@ function Greeting() {
 
 We have a `Greeting` function which returns a `JSX`.
 
-And behind the scenes, React changes it to:
+And behind the scenes, it changes to:
 
 ```javascript
 function Greeting() {
@@ -215,7 +217,7 @@ React's rendering process can be divided into three parts before anything appear
 
 1. Render Start - What triggers rendering
 2. Render Phase - Calculates what should change
-3. Commit Phase - Apply these changes to the real DOM.
+3. Commit Phase - Applies these changes to the real DOM.
 
 ### Render Start
 
@@ -229,7 +231,7 @@ This happens when the app first loads. When a user opens your site, React runs t
 
 After the initial render, React re-renders again whenever the state changes - usually caused by user interactions like clicking, typing, scrolling, or dragging.
 
-There are three things that causes react to re-render.
+There are three things that cause a component to re-render.
 
 <Accordions type="single">
   <Accordion id="1-component's-state-changes" title="1. Component's State Changes">
@@ -261,24 +263,195 @@ Once the state changes, React needs to show the updated value to the screen, so 
 
   </Accordion>
 
-<Accordion
-  id="2-parent-component-re-renders"
-  title="2. Parent Component Re-renders">
-  in progress... :)
-</Accordion>
+  <Accordion id="2-parent-component-re-renders" title="2. Parent Component Re-renders">
+
+For example:
+
+```jsx
+const App = () => {
+  const [name, setName] = useState("");
+
+  const handleClick = () => {
+    setName("Htet Aung Lin");
+  };
+
+  return (
+    <div className="app">
+      <Counter />
+      <button onClick={handleClick}>author</button>
+      <p>Explained by {name}</p>
+    </div>
+  );
+};
+```
+
+Here, `App` is the parent and `Counter` is the child.
+
+When a user clicks the `author` button, the `name` state changes, so `App` re-renders.
+
+`Counter` doesn't use `name` at all, and we don't even pass any props to it. But it still re-renders, because by default when a parent re-renders, React re-renders the components inside it too.
+
+It sounds bad for performance, but most of the time it's fine. Re-render only means React calls the function again. If the result is the same, React doesn't touch the real DOM.
+
+And if it really gets slow, you can wrap the child with [`memo`](https://react.dev/reference/react/memo), so React can skip it when its props are the same.
+
+  </Accordion>
 
   <Accordion id="3-context-value-changes" title="3. Context Value Changes">
-    in progress... :)
+
+For example:
+
+```jsx
+const Counter = () => {
+  const { count, setCount } = useCounterContext();
+
+  const handleClick = () => {
+    setCount(1);
+  };
+
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={handleClick}>Add</button>
+    </div>
+  );
+};
+```
+
+It looks almost the same as the first one, but this time the `count` state doesn't live inside `Counter`. It comes from a context. (`useCounterContext` is a small custom hook that calls `useContext` inside.)
+
+When the context value changes, every component that reads that context re-renders. `memo` can't stop this one.
+
   </Accordion>
-  
+
 </Accordions>
+
+### Render Phase
+
+Now React knows that it has to render. In this phase, it calculates what should change.
+
+Nothing changes on the screen yet. Everything here happens in memory.
+
+I'll use the same `Counter` from above. The user clicks `Add`, and `count` goes from `0` to `1`.
+
+#### 1. Re-render the component
+
+React calls the `Counter` function again. This time `count` is `1`, so it returns new React Elements:
+
+```javascript
+{
+  type: 'div',
+  props: {
+    children: [
+      { type: 'p', props: { children: ['Count: ', 1] } },
+      { type: 'button', props: { onClick: handleClick, children: 'Add' } }
+    ]
+  }
+}
+```
+
+This tree of React Elements is what people call the **Virtual DOM**. It's just an object that stays in memory for a short time.
+
+#### 2. Create a new Fiber Tree
+
+Okay, one more new word here: **Fiber Tree**.
+
+A Fiber Tree is a data structure that React uses internally. Each component and each HTML element has its own node in the tree, and we call that node a **fiber**. It remembers things like the state, the hooks, and which real DOM node it belongs to.
+
+Its job is to work out all the UI changes and decide which elements need to be updated.
+
+When your app first loads, React builds a Fiber Tree that matches what is on the screen. We call it the **Current Fiber Tree**.
+
+When the state changes, React doesn't edit that tree directly. It makes another one, called the **Work-in-Progress Fiber Tree**:
+
+```text
+Current Fiber Tree           Work-in-Progress Fiber Tree
+
+App                          App
+├── div                      ├── div      (reused)
+│   └── div                  │
+└── main                     └── main
+    ├── div                      ├── div      (reused)
+    └── Counter  count: 0        └── Counter  count: 1  <- changed
+```
+
+React doesn't build everything from zero. Only `Counter` changed here, so React works on that part and reuses the rest from the current tree.
+
+#### 3. Reconciliation
+
+Now React has the new React Elements, and it has the current tree from the last render. So it compares them to find what is different.
+
+This comparing process is called **Reconciliation**, and the way React compares them is called the **diffing algorithm**.
+
+It checks two things.
+
+**First, the type.**
+
+Let's say the last render returned a `div`, and the new one returns an `h1` in the same place:
+
+```jsx
+// before
+<div>...</div>
+
+// after
+<h1>...</h1>
+```
+
+The types are different, so React doesn't try to reuse anything. It marks the old one with **Deletion** and the new one with **Placement**. Everything inside the old one goes away too, including its state.
+
+If you have ever seen an input lose its text for no reason, this could be why.
+
+**Then, the props.**
+
+If the type is the same, React keeps the same node and checks the props. In our example:
+
+```javascript
+// before
+{ type: 'p', props: { children: ['Count: ', 0] } }
+
+// after
+{ type: 'p', props: { children: ['Count: ', 1] } }
+```
+
+It is still a `p`, but `0` became `1`. So React marks that text with **Update**.
+
+The `button` still says `Add`, so there is nothing to change on the screen for it.
+
+For lists, React also looks at the `key` to know which item is which. That's why it warns you when you forget to add one.
+
+After this step, React has a finished Work-in-Progress tree, with a mark on everything that needs to change. But the user still sees `Count: 0`.
+
+### Commit Phase
+
+This is the phase where the user finally sees the change. React does these in order:
+
+1. **Goes through the marks** from the Render Phase: Placement, Update, and Deletion.
+2. **Updates the real DOM.** In our example, it only changes the text from `0` to `1`. The `div`, the `p`, and the `button` stay the same.
+3. **Switches the trees.** React has a root that points to the Current Fiber Tree. Now it points to the Work-in-Progress tree instead, so that one becomes the new Current Fiber Tree.
+4. **Runs the effects.** `useLayoutEffect` (and `componentDidMount` / `componentDidUpdate` in class components) runs before the browser paints the screen. `useEffect` usually runs after it.
+
+Then the browser paints, and the user sees `Count: 1`.
+
+The next time the state changes, the whole process starts again from this new tree.
+
+### Recap
+
+- **Render Start** → the app loads for the first time, or the state, the parent, or the context changes
+- **Render Phase** → React calls your components, compares the result with the last one, and marks what is different
+- **Commit Phase** → React applies only those changes to the real DOM
+
+## How this helps you debug
+
+These are easier to understand once you know the process:
+
+- **"Why does my component re-render when its props didn't change?"** Check the parent first. Then check if it reads a context.
+- **"Why did my state disappear?"** The type at that place probably changed, so React removed the old one. This also happens when you create a component inside another component, because it's a new function on every render.
+- **"Why does it render but nothing changes on the screen?"** Rendering only calculates. If nothing is different, there is nothing to commit.
 
 ---
 
-> Hey, thank you so much for taking your time to read this. I have to stop here for now because I don't have enough time to finish the whole blog, but I'll continue writing it soon.
+> Hey, thank you so much for taking your time to read this.
 >
-> If you're from Myanmar, I have some good news. I already made a full YouTube video about this topic, so you can watch it here:
-> [How does React UI Rendering process work? (In Burmese)](https://www.youtube.com/watch?v=E_x-IBN4MPg&t=338s)
+> If you're from Myanmar, I also have a full YouTube video about this topic, so you can watch it here:
+> [How does React UI Rendering process work? (In Burmese)](https://www.youtube.com/watch?v=E_x-IBN4MPg)
 > And please don't forget to like and subscribe!, it helps me a lot.
-
-If this helped you, please consider giving the repo a star or buying me a coffee. I would really appreciate it. Thank you! 🙏
