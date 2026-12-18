@@ -85,7 +85,7 @@ export function getPersonStructuredData(): PersonStructuredData {
     alternateName: "Kelvin",
     url: siteConfig.url as string,
     image: getCldImageUrl({ src: "htet_aung_lin.jpg", width: 800 }),
-    jobTitle: "Frontend Engineer",
+    jobTitle: "Product Engineer",
     description: siteConfig.description,
     knowsAbout: [
       "React",

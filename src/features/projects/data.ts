@@ -63,7 +63,11 @@ export type ProjectItem = {
   urls?: {
     github?: string;
     preview?: string;
+    /** A blog post with the full story. */
+    post?: string;
   };
+  /** Defaults to "Frontend Developer". */
+  role?: string;
   cover: ProductImage;
   images: {
     id: string;
@@ -85,6 +89,47 @@ export type ProjectItem = {
 };
 
 export const PROJECT_DATA: ProjectItem[] = [
+  {
+    id: "seikku",
+    title: "Seikku",
+    tagline: "Design References for AI Coding Agents",
+    description:
+      "Seikku finds the design references I saved on X, Pinterest and in my browser, and lets an AI agent build a few versions of a section inside my real page, so I can pick one.",
+    urls: {
+      preview: "https://youtu.be/tUfWcTgpzbo",
+      post: "/blog/seikku-product-discovery",
+    },
+    role: "Product Engineer",
+    cover: "seikku-hero_r62hqs.jpg",
+    images: [
+      {
+        id: "seikku-image-1",
+        alt: "Seikku landing page with the line Where the hell did I save it?",
+        src: "seikku-hero_r62hqs.jpg",
+      },
+      {
+        id: "seikku-image-2",
+        alt: "An agent chat next to a board of saved references to pick from",
+        src: "seikku-board_ynkjcm.jpg",
+      },
+      {
+        id: "seikku-image-3",
+        alt: "Three versions of a landing page section, ready to open in the real page",
+        src: "seikku-variants_dzv0hc.jpg",
+      },
+    ],
+    teamMemberIds: ["htet_aung_lin"],
+    personalProject: true,
+    timeline: {
+      startDate: new Date(2026, 9, 26),
+      status: "on_going",
+    },
+    techStacks: [],
+    contribution:
+      "I did the product discovery, design and build on my own, with AI agents: experience maps, 91 ideas, small tests, and a blind test that my own idea lost.",
+    detail:
+      "I save a lot of design references and can never find them when I build. Seikku started as **a search for my saves**. After the tests, it became **a board where I pick references** and **a bar that shows a few versions of a section in my real page**.\n\nI did the **discovery, design and build** on my own, with AI agents doing most of the coding.\n\nThe full story is in the blog post: the boards, the 91 ideas, and the blind test my own idea lost.",
+  },
   {
     id: "pica-ai-assistant",
     title: "Pica AI Assistant",

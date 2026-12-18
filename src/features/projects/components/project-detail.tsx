@@ -1,4 +1,4 @@
-import { Globe } from "lucide-react";
+import { BookOpen, Globe } from "lucide-react";
 import { LightRaysAnimation } from "@/components/animations/light-rays-animation";
 import { BasicMarkdown } from "@/components/basic-markdown-parser";
 import { CloudinaryAvatar } from "@/components/cloudinary-avatar";
@@ -46,35 +46,37 @@ const ProjectDetail = ({ project }: { project: ProjectItem }) => {
 
       <hr />
 
-      <div className="flex flex-col gap-2">
-        <h2 className="font-medium">Tech Stacks</h2>
-        <div className="flex flex-wrap items-center gap-2">
-          {project.techStacks.map((tech, index) => (
-            <Button
-              className="gap-1.5"
-              key={`tech-stack-${index + 1}`}
-              size="sm"
-            >
-              <span
-                className={cn(
-                  tech.iconSize === "sm" && "text-sm",
-                  tech.iconSize === "md" && "text-base",
-                  tech.iconSize === "lg" && "text-lg"
-                )}
+      {project.techStacks.length > 0 && (
+        <div className="flex flex-col gap-2">
+          <h2 className="font-medium">Tech Stacks</h2>
+          <div className="flex flex-wrap items-center gap-2">
+            {project.techStacks.map((tech, index) => (
+              <Button
+                className="gap-1.5"
+                key={`tech-stack-${index + 1}`}
+                size="sm"
               >
-                <tech.icon />
-              </span>
-              {tech.title}
-            </Button>
-          ))}
+                <span
+                  className={cn(
+                    tech.iconSize === "sm" && "text-sm",
+                    tech.iconSize === "md" && "text-base",
+                    tech.iconSize === "lg" && "text-lg"
+                  )}
+                >
+                  <tech.icon />
+                </span>
+                {tech.title}
+              </Button>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-col">
           <p className="text-fg-tertiary text-sm sm:text-sm">Role</p>
           <p className="font-medium text-fg-secondary/90 text-sm sm:text-base">
-            Frontend Developer
+            {project.role ?? "Frontend Developer"}
           </p>
         </div>
         <div className="flex flex-col gap-1.5">
@@ -110,6 +112,15 @@ const ProjectDetail = ({ project }: { project: ProjectItem }) => {
       <div className="flex flex-col gap-1.5">
         <p className="text-fg-tertiary">Links</p>
         <div className="flex flex-wrap items-center gap-2">
+          {project.urls?.post && (
+            <Button asChild className="gap-1.5" size="sm" variant="secondary">
+              <NavLink href={project.urls.post}>
+                <BookOpen className="shrink-0 text-base" />
+                Read the full story
+              </NavLink>
+            </Button>
+          )}
+
           {project.urls?.github && (
             <Button asChild className="w-fit gap-1.5" variant="secondary">
               <NavLink href={project.urls.github}>

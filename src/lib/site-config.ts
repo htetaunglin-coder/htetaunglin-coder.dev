@@ -4,11 +4,14 @@ export const appUrl =
 export const siteConfig = {
   name: "Htet Aung Lin (Kelvin)",
   title: "Htet Aung Lin",
-  headline: "Htet Aung Lin (Kelvin) | Frontend Engineer, React & Next.js",
+  headline: "Htet Aung Lin (Kelvin) | Product Engineer, design and frontend",
   description:
-    "I design in code and ship AI agents, chat interfaces and design systems with React and Next.js. I appreciate good products and kind people.",
+    "I find what feels hard in a product, design the fix, build it with AI agents, and check it like a real user. I appreciate good products and kind people.",
   keywords: [
     "Htet Aung Lin",
+    "Product Engineer",
+    "Design Engineer",
+    "UX",
     "Frontend Engineer",
     "React Developer",
     "Next.js Developer",

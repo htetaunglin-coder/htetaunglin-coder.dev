@@ -15,7 +15,7 @@ const Hero = () => (
         <p className="flex items-center gap-1 font-gloria-hallelujah text-fg-tertiary/80 text-xs italic tracking-normal sm:text-base">
           / Hey It&apos;s me,{" "}
           <span className="font-medium text-fg-brand text-xs sm:text-sm">
-            Frontend Engineer
+            Product Engineer
           </span>
         </p>
         <div className="relative flex w-fit items-center gap-1 md:gap-2">
