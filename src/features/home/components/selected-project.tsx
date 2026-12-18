@@ -36,7 +36,7 @@ const ProjectShowcase = ({ project }: { project: ProjectItem }) => {
       >
         <ThemeImage
           alt={project.title}
-          className="absolute object-cover object-center"
+          className="absolute inset-0 h-full w-full object-cover object-center"
           darkSrc={darkSrc}
           height={530}
           lightSrc={lightSrc}
