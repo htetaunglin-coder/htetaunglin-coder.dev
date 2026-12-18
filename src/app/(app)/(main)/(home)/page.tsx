@@ -31,31 +31,34 @@ const HomePage = () => (
         <Hero />
       </section>
 
-      <section className="px-6 pt-24 lg:pt-28" id="selected-project">
+      <section className="px-6 pt-24 lg:px-0 lg:pt-28" id="selected-project">
         <SelectedProject />
       </section>
 
-      <section className="px-6 pt-32 lg:pt-52" id="experience">
+      <section className="px-6 pt-32 lg:px-0 lg:pt-52" id="experience">
         <Experience />
       </section>
 
-      <section className="px-6 pt-32 lg:pt-52" id="technologies">
+      <section className="px-6 pt-32 lg:px-0 lg:pt-52" id="technologies">
         <Technologies />
       </section>
 
-      <section className="px-6 pt-32 lg:pt-52" id="contributions">
+      <section className="px-6 pt-32 lg:px-0 lg:pt-52" id="contributions">
         <Suspense fallback={<ContributionsFallback />}>
           <Contributions />
         </Suspense>
       </section>
 
-      <section className="px-6 pt-32 lg:pt-52" id="testimonial">
+      <section className="px-6 pt-32 lg:px-0 lg:pt-52" id="testimonial">
         <FadeStaggeredAnimation direction="up">
           <Testimonial />
         </FadeStaggeredAnimation>
       </section>
 
-      <section className="mt-12 px-6 pt-20 lg:mt-0 lg:pt-52" id="work-with-me">
+      <section
+        className="mt-12 px-6 pt-20 lg:mt-0 lg:px-0 lg:pt-52"
+        id="work-with-me"
+      >
         <FadeAnimation as="div" delay={0.25} direction="up">
           <WorkWithMe />
         </FadeAnimation>

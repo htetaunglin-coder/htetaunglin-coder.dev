@@ -251,7 +251,7 @@ export const BlogPostView = ({ post, locale }: BlogPostViewProps) => {
         </div>
       </main>
       <div className="mt-12 flex w-full justify-center">
-        <Footer className="max-w-3xl px-6" />
+        <Footer className="max-w-3xl px-4 lg:px-0" />
       </div>
     </>
   );

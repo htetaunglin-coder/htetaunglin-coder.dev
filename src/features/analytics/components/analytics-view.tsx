@@ -18,7 +18,7 @@ export function AnalyticsView({ result }: AnalyticsViewProps) {
     // Full width, so the dotted lane in Report can run edge to edge as on the
     // projects page. Each block keeps the 3xl column on its own.
     <main className="pt-4 pb-8 font-inter sm:pt-12 sm:pb-24">
-      <div className="mx-auto max-w-3xl px-6 lg:px-0">
+      <div className="mx-auto max-w-4xl px-6 lg:px-0">
         <p className="font-gloria-hallelujah text-fg-tertiary/80 text-xs uppercase italic tracking-normal sm:text-sm">
           # Analytics
         </p>
@@ -100,7 +100,7 @@ type SectionProps = {
 
 function Section({ title, caption, aside, children }: SectionProps) {
   return (
-    <section className="mx-auto max-w-3xl px-6 lg:px-0">
+    <section className="mx-auto max-w-4xl px-6 lg:px-0">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
         <div>
           <h2 className="font-semibold text-fg-secondary/90 text-lg tracking-tight">
@@ -126,7 +126,7 @@ function ReferrerList({ entries }: { entries: readonly ReferrerVisits[] }) {
       <DashedDivider className="absolute inset-x-0 bottom-0 mx-auto max-w-[60rem] opacity-40 dark:opacity-20" />
       {/* The fetcher keeps six sources. They fit one line from md up; below
           that the row scrolls sideways, so it never wraps out of the lane. */}
-      <ul className="thin_scrollbar mx-auto flex min-h-10 max-w-3xl items-center gap-x-6 overflow-x-auto whitespace-nowrap px-6 py-1.5 text-fg-default text-sm md:justify-between md:gap-x-4 lg:px-0">
+      <ul className="thin_scrollbar mx-auto flex min-h-10 max-w-4xl items-center gap-x-6 overflow-x-auto whitespace-nowrap px-6 py-1.5 text-fg-default text-sm md:justify-between md:gap-x-4 lg:px-0">
         {entries.map((entry) => {
           const Icon = referrerIcon(entry.source);
           return (

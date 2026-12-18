@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 const Hero = () => (
   <div className="relative flex h-[36rem] w-full justify-between font-inter">
-    <div className="px-6">
+    <div className="px-6 lg:px-0">
       <div className="group hero-stagger">
         <p className="flex items-center gap-1 font-gloria-hallelujah text-fg-tertiary/80 text-xs italic tracking-normal sm:text-base">
           / Hey It&apos;s me,{" "}

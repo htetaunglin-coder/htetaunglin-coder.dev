@@ -21,7 +21,7 @@ export const metadata: Metadata = pageMetadata({
 const AboutPage = () => (
   <main className="pt-16 pb-28 sm:pt-24 md:pt-32">
     <StructuredData data={getProfilePageStructuredData()} />
-    <section className="mx-auto w-full max-w-4xl px-6">
+    <section className="mx-auto w-full max-w-4xl px-6 lg:px-0">
       <About />
     </section>
 

@@ -143,7 +143,7 @@ export const BlogIndexView = ({ locale, category }: BlogIndexViewProps) => {
       </main>
 
       <div className="mt-40 flex w-full justify-center">
-        <Footer className="max-w-4xl px-6 sm:px-0" />
+        <Footer className="max-w-4xl px-6 lg:px-0" />
       </div>
     </>
   );
