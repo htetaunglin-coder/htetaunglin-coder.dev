@@ -26,11 +26,11 @@ export function GET() {
 
   const body = `# ${siteConfig.name}
 
-> I'm a product engineer: product discovery, design and frontend, built with AI agents. ${siteConfig.description}
+> I'm a product engineer who works across design and frontend. ${siteConfig.description}
 
 ## About
 
-- Role: Product Engineer (product discovery, design, frontend, building with AI agents)
+- Role: Product Engineer, design and frontend
 - Now: Full Stack Developer at TalentOS since January 2026. I set up the AI development infrastructure the team codes against and built conversational AI-agent features with WhatsApp and Twilio
 - Before: Pico Innovation, May 2024 to March 2026, from intern to frontend developer. I built the React and Tailwind version of the MijnUI component library and the chat frontend of Pica AI Assistant
 - Main stack: React, Next.js, TypeScript, Tailwind CSS
