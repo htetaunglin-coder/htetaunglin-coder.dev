@@ -118,7 +118,7 @@ export const PROJECT_DATA: ProjectItem[] = [
       post: "/blog/seikku-product-discovery",
     },
     role: "Product Engineer",
-    cover: "seikku-cover-16x10-centered_uwtdzs.jpg",
+    cover: "seikku-cover-purple_r01pgm.jpg",
     images: [
       {
         id: "seikku-image-1",
@@ -210,7 +210,7 @@ export const PROJECT_DATA: ProjectItem[] = [
     description:
       "A concept clothing store I designed and built to show a brand what their shop could feel like: pick your size once, see only what fits, and check out without an account.",
     role: "Designer and Frontend Developer",
-    cover: "mesa-cover-16x10_cdx4oi.jpg",
+    cover: "mesa-cover-purple_bdwlmf.jpg",
     images: [
       {
         id: "mesa-image-1",
