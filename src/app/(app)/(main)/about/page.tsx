@@ -12,7 +12,7 @@ import { getProfilePageStructuredData } from "@/lib/structured-data";
 export const revalidate = 604_800; // 7 days
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Kelvin, Frontend Engineer",
+  title: "About Kelvin, Product Engineer",
   description: `${siteConfig.description} Learn more about my background, skills, and journey as a developer.`,
   path: "/about",
   type: "profile",
