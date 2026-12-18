@@ -54,6 +54,20 @@ export type TechStack = {
   title: string;
 };
 
+export type GalleryScreen = {
+  id: string;
+  /** A Cloudinary public id. */
+  src: string;
+  alt: string;
+  caption: string;
+  device: "desktop" | "mobile";
+};
+
+export type GalleryGroup = {
+  title: string;
+  screens: GalleryScreen[];
+};
+
 export type ProjectItem = {
   id: string;
   title: string;
@@ -74,6 +88,9 @@ export type ProjectItem = {
     alt: string;
     src: ProductImage;
   }[];
+
+  /** Every screen of the project, grouped by flow. Shown under Details. */
+  gallery?: GalleryGroup[];
 
   teamMemberIds: TeamMemberId[];
   personalProject?: boolean;
@@ -129,6 +146,168 @@ export const PROJECT_DATA: ProjectItem[] = [
       "I did the product discovery, design and build on my own, with AI agents: experience maps, 91 ideas, small tests, and a blind test that my own idea lost.",
     detail:
       "I save a lot of design references and can never find them when I build. Seikku started as **a search for my saves**. After the tests, it became **a board where I pick references** and **a bar that shows a few versions of a section in my real page**.\n\nI did the **discovery, design and build** on my own, with AI agents doing most of the coding.\n\nThe full story is in the blog post: the boards, the 91 ideas, and the blind test my own idea lost.",
+  },
+  {
+    id: "mesa",
+    title: "Mesa",
+    tagline: "Concept Store for a Clothing Brand",
+    description:
+      "A concept clothing store I designed and built to show a brand what their shop could feel like: pick your size once, see only what fits, and check out without an account.",
+    role: "Designer and Frontend Developer",
+    cover: "mesa-cover-16x10_cdx4oi.jpg",
+    images: [
+      {
+        id: "mesa-image-1",
+        alt: "Mesa home page with three full-height photos for tees, outerwear and shirts",
+        src: "mesa-hero_xbigs0.jpg",
+      },
+      {
+        id: "mesa-image-2",
+        alt: "The bag drawer with a free shipping bar, a size picker and a quantity on each line",
+        src: "mesa-bag_hrcwtg.jpg",
+      },
+      {
+        id: "mesa-image-3",
+        alt: "Live search results for linen, with popular searches on the left",
+        src: "mesa-search_itpiv1.jpg",
+      },
+    ],
+    gallery: [
+      {
+        title: "Browse",
+        screens: [
+          {
+            id: "mesa-hero",
+            device: "desktop",
+            src: "mesa-hero_xbigs0.jpg",
+            alt: "Mesa home page with three full-height photos for tees, outerwear and shirts",
+            caption: "Home: three big photos, one per category.",
+          },
+          {
+            id: "mesa-grid-size",
+            device: "desktop",
+            src: "mesa-grid-size_vv7zll.jpg",
+            alt: "All pieces grid with size M picked, showing stock in M for each piece",
+            caption: "Pick your size once. The grid shows only what fits.",
+          },
+          {
+            id: "mesa-moments",
+            device: "desktop",
+            src: "mesa-moments_hhhlie.jpg",
+            alt: "Shop by moment with Weekend errands picked and three pieces for it",
+            caption: "Shop by moment: each one is a ready outfit.",
+          },
+        ],
+      },
+      {
+        title: "Buy",
+        screens: [
+          {
+            id: "mesa-product",
+            device: "desktop",
+            src: "mesa-product_ima4fg.jpg",
+            alt: "Field Overshirt product page with size M picked and only 2 left in M",
+            caption: "Your size is already picked, and low stock shows.",
+          },
+          {
+            id: "mesa-bag",
+            device: "desktop",
+            src: "mesa-bag_hrcwtg.jpg",
+            alt: "The bag drawer with a free shipping bar, a size picker and a quantity on each line",
+            caption:
+              "Change size and quantity in the bag. A bar tracks free shipping.",
+          },
+          {
+            id: "mesa-checkout",
+            device: "desktop",
+            src: "mesa-checkout_z3zdhi.jpg",
+            alt: "Checkout with the order on the left and the address and shipping form on the right",
+            caption: "Checkout on one page, no account needed.",
+          },
+        ],
+      },
+      {
+        title: "Search and after the sale",
+        screens: [
+          {
+            id: "mesa-search",
+            device: "desktop",
+            src: "mesa-search_itpiv1.jpg",
+            alt: "Live search results for linen, with popular searches on the left",
+            caption: "Live search that knows pants and jeans mean trousers.",
+          },
+          {
+            id: "mesa-track",
+            device: "desktop",
+            src: "mesa-track_icgzvm.jpg",
+            alt: "Track order form with the four delivery steps",
+            caption: "Track an order with the order number and email.",
+          },
+          {
+            id: "mesa-shipping",
+            device: "desktop",
+            src: "mesa-shipping_zidvfx.jpg",
+            alt: "We don't ship yet page with the planned shipping rates",
+            caption: "The store is not open yet, and the page says so.",
+          },
+        ],
+      },
+      {
+        title: "On a phone",
+        screens: [
+          {
+            id: "mesa-m-hero",
+            device: "mobile",
+            src: "mesa-m-hero_c4oc5m.jpg",
+            alt: "Mesa home page on a phone",
+            caption: "Home",
+          },
+          {
+            id: "mesa-m-grid",
+            device: "mobile",
+            src: "mesa-m-grid_pccoat.jpg",
+            alt: "Product grid on a phone",
+            caption: "Grid",
+          },
+          {
+            id: "mesa-m-product",
+            device: "mobile",
+            src: "mesa-m-product_xhjrxz.jpg",
+            alt: "Product page on a phone",
+            caption: "Product",
+          },
+          {
+            id: "mesa-m-bag",
+            device: "mobile",
+            src: "mesa-m-bag_uyumkr.jpg",
+            alt: "Bag on a phone",
+            caption: "Bag",
+          },
+          {
+            id: "mesa-m-search",
+            device: "mobile",
+            src: "mesa-m-search_kcdgva.jpg",
+            alt: "Search on a phone",
+            caption: "Search",
+          },
+        ],
+      },
+    ],
+    teamMemberIds: ["htet_aung_lin"],
+    timeline: {
+      startDate: new Date(2026, 9, 14),
+      endDate: new Date(2026, 9, 15),
+      status: "completed",
+    },
+    techStacks: [
+      { icon: Icons.nextjs, iconSize: "lg", title: "Next.js" },
+      { icon: Icons.typescript, iconSize: "md", title: "Typescript" },
+      { icon: Icons.tailwindcss, iconSize: "lg", title: "Tailwind CSS" },
+    ],
+    contribution:
+      "I did the design and the build: 16 home page variants, then a full Next.js store with search, bag, checkout and order tracking.",
+    detail:
+      'A clothing brand asked to see an e-commerce sample before they signed. I had none to show, so I made one. **Mesa is a made-up brand**, and every page says it is a concept.\n\nI tried **16 home page variants** before I picked one. The idea that stayed: **one size control**. Pick your size once, and the grid, the product pages and the bag all use it. Pieces that are sold out in your size go away.\n\nSearch knows that "pants" and "jeans" mean trousers, and it matches color and fabric. The bag shows how much more you need for free shipping. Track order, shipping and returns are real pages that say honestly that the store is not open yet.\n\nPhotos are free stock photos that stand in for the brand\'s own shoot.',
   },
   {
     id: "pica-ai-assistant",

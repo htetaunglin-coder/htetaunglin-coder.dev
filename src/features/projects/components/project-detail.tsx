@@ -9,9 +9,13 @@ import { Button } from "@/components/ui/button";
 import { NavLink } from "@/components/ui/nav-link";
 import { cn, formatDate, formatDisplayUrl } from "@/lib/utils";
 import { getProjectTeamMembers, type ProjectItem } from "../data";
+import { ProjectGallery } from "./project-gallery";
 
 const ProjectDetail = ({ project }: { project: ProjectItem }) => {
   const teamMembers = getProjectTeamMembers(project);
+  const hasLinks = Boolean(
+    project.urls?.post || project.urls?.github || project.urls?.preview
+  );
 
   return (
     <div className="space-y-12 sm:space-y-16">
@@ -109,39 +113,53 @@ const ProjectDetail = ({ project }: { project: ProjectItem }) => {
         </div>
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <p className="text-fg-tertiary">Links</p>
-        <div className="flex flex-wrap items-center gap-2">
-          {project.urls?.post && (
-            <Button asChild className="gap-1.5" size="sm" variant="secondary">
-              <NavLink href={project.urls.post}>
-                <BookOpen className="shrink-0 text-base" />
-                Read the full story
-              </NavLink>
-            </Button>
-          )}
+      {hasLinks && (
+        <div className="flex flex-col gap-1.5">
+          <p className="text-fg-tertiary">Links</p>
+          <div className="flex flex-wrap items-center gap-2">
+            {project.urls?.post && (
+              <Button asChild className="gap-1.5" size="sm" variant="secondary">
+                <NavLink href={project.urls.post}>
+                  <BookOpen className="shrink-0 text-base" />
+                  Read the full story
+                </NavLink>
+              </Button>
+            )}
 
-          {project.urls?.github && (
-            <Button asChild className="w-fit gap-1.5" variant="secondary">
-              <NavLink href={project.urls.github}>
-                <Icons.github className="text-base" />
-                Github
-              </NavLink>
-            </Button>
-          )}
+            {project.urls?.github && (
+              <Button asChild className="w-fit gap-1.5" variant="secondary">
+                <NavLink href={project.urls.github}>
+                  <Icons.github className="text-base" />
+                  Github
+                </NavLink>
+              </Button>
+            )}
 
-          {project.urls?.preview && (
-            <Button asChild className="gap-1.5" size="sm" variant="secondary">
-              <NavLink href={project.urls.preview}>
-                <Globe className="shrink-0 text-base" />
-                <span className="inline-block">
-                  {formatDisplayUrl(project.urls?.preview)}
-                </span>
-              </NavLink>
-            </Button>
-          )}
+            {project.urls?.preview && (
+              <Button asChild className="gap-1.5" size="sm" variant="secondary">
+                <NavLink href={project.urls.preview}>
+                  <Globe className="shrink-0 text-base" />
+                  <span className="inline-block">
+                    {formatDisplayUrl(project.urls?.preview)}
+                  </span>
+                </NavLink>
+              </Button>
+            )}
+          </div>
         </div>
-      </div>
+      )}
+
+      {project.gallery && (
+        <div>
+          <h2 className="font-medium text-fg-default text-xl">Screens</h2>
+          <p className="mt-2 text-fg-tertiary text-sm">
+            Click a screen to see it at full size.
+          </p>
+          <div className="mt-6">
+            <ProjectGallery groups={project.gallery} />
+          </div>
+        </div>
+      )}
     </div>
   );
 };
