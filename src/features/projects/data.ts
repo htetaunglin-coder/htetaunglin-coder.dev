@@ -100,12 +100,12 @@ export const PROJECT_DATA: ProjectItem[] = [
       post: "/blog/seikku-product-discovery",
     },
     role: "Product Engineer",
-    cover: "seikku-hero_r62hqs.jpg",
+    cover: "seikku-hero_af6pis.jpg",
     images: [
       {
         id: "seikku-image-1",
         alt: "Seikku landing page with the line Where the hell did I save it?",
-        src: "seikku-hero_r62hqs.jpg",
+        src: "seikku-hero_af6pis.jpg",
       },
       {
         id: "seikku-image-2",
