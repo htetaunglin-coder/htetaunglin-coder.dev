@@ -36,17 +36,13 @@ const normalizeYearFilter = (
     : "all";
 };
 
-const sortProjectsByDateDesc = [...PROJECT_DATA].sort(
-  (a, b) => b.timeline.startDate.getTime() - a.timeline.startDate.getTime()
-);
-
 export default async function ProjectPage(props: {
   searchParams: Promise<{ year?: string | string[] }>;
 }) {
   const { year } = await props.searchParams;
   const activeYear = normalizeYearFilter(year);
 
-  const filteredProjects = sortProjectsByDateDesc.filter((project) => {
+  const filteredProjects = PROJECT_DATA.filter((project) => {
     const projectStartYear = project.timeline.startDate.getFullYear();
     if (activeYear === "all") return true;
     if (activeYear === "before-2025") return projectStartYear < 2025;

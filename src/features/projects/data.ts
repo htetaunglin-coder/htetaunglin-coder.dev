@@ -105,6 +105,7 @@ export type ProjectItem = {
   detail: string;
 };
 
+/** Best first: the projects page and the home page keep this order. */
 export const PROJECT_DATA: ProjectItem[] = [
   {
     id: "seikku",
@@ -146,6 +147,61 @@ export const PROJECT_DATA: ProjectItem[] = [
       "I did the product discovery, design and build on my own, with AI agents: experience maps, 91 ideas, small tests, and a blind test that my own idea lost.",
     detail:
       "I save a lot of design references and can never find them when I build. Seikku started as **a search for my saves**. After the tests, it became **a board where I pick references** and **a bar that shows a few versions of a section in my real page**.\n\nI did the **discovery, design and build** on my own, with AI agents doing most of the coding.\n\nThe full story is in the blog post: the boards, the 91 ideas, and the blind test my own idea lost.",
+  },
+  {
+    id: "pica-ai-assistant",
+    title: "Pica AI Assistant",
+    tagline: "AI Chat Interface for ERP Data",
+    description:
+      "Pica AI Assistant integrates with your ERP POS system to enhance customer support. It provides real-time chat and product recommendations for medical and supplement sales teams.",
+    cover: {
+      light: "pica-ai-assistant-light_ccykei.png",
+      dark: "pica-ai-assistant-dark_mq3fqr.png",
+    },
+    images: [
+      {
+        id: "pica-ai-assistant-preview-image-1",
+        alt: "pica ai assistant sales chart conversation preview",
+        src: {
+          light: "pica-ai-assistant-preview-light-1.png",
+          dark: "pica-ai-assistant-preview-dark-1.png",
+        },
+      },
+      {
+        id: "pica-ai-assistant-preview-image-2",
+        alt: "pica ai assistant agent page preview",
+        src: {
+          light: "pica-ai-assistant-preview-light-2.png",
+          dark: "pica-ai-assistant-preview-dark-2.png",
+        },
+      },
+      {
+        id: "pica-ai-assistant-preview-image-3",
+        alt: "pica ai assistant product images conversation preview",
+        src: {
+          light: "pica-ai-assistant-preview-light-3.png",
+          dark: "pica-ai-assistant-preview-dark-3.png",
+        },
+      },
+    ],
+    teamMemberIds: ["sann_ko_ko", "wai_yan_phone_aant", "htet_aung_lin"],
+    timeline: {
+      startDate: new Date(2025, 8, 25),
+      status: "on_going",
+    },
+    techStacks: [
+      { icon: Icons.nextjs, iconSize: "lg", title: "Next.js" },
+      { icon: Icons.typescript, iconSize: "md", title: "Typescript" },
+      { icon: Icons.zustand, iconSize: "lg", title: "Zustand" },
+      { icon: Icons.tailwindcss, iconSize: "lg", title: "Tailwind CSS" },
+      { icon: Icons.reactQuery, iconSize: "lg", title: "React Query" },
+      { icon: Icons.mijnui, iconSize: "md", title: "MijnUI" },
+      { icon: Icons.framerMotion, iconSize: "md", title: "Framer Motion" },
+    ],
+    contribution:
+      "I built the chat frontend in Next.js for an assistant that lets teams talk to their ERP data: message streaming, charts and product cards in the chat, and auth token rotation.",
+    detail:
+      "Pica AI Assistant is a chat app that connects with ERP systems to make customer support and sales conversations faster and easier. The main goal is to let users **talk directly with their data**, from checking revenue to getting product suggestions.\n\nThe chat supports **charts, images, product cards**, and **documents**, making it more visual and interactive.\n\nI built the **frontend with Next.js**, designed the chat interface, and implemented **message streaming and AI responses**.\n\nSince both **authentication and AI requests** are managed by an external API, I wrote my own **auth token rotation and streaming logic** using Zustand for state management.\n\nWhen I worked on it, it was in **beta**, with features like agent chat and file uploads built but not yet released.",
   },
   {
     id: "mesa",
@@ -310,59 +366,60 @@ export const PROJECT_DATA: ProjectItem[] = [
       'A clothing brand asked to see an e-commerce sample before they signed. I had none to show, so I made one. **Mesa is a made-up brand**, and every page says it is a concept.\n\nI tried **16 home page variants** before I picked one. The idea that stayed: **one size control**. Pick your size once, and the grid, the product pages and the bag all use it. Pieces that are sold out in your size go away.\n\nSearch knows that "pants" and "jeans" mean trousers, and it matches color and fabric. The bag shows how much more you need for free shipping. Track order, shipping and returns are real pages that say honestly that the store is not open yet.\n\nPhotos are free stock photos that stand in for the brand\'s own shoot.',
   },
   {
-    id: "pica-ai-assistant",
-    title: "Pica AI Assistant",
-    tagline: "AI Chat Interface for ERP Data",
+    id: "resizable-layout",
+    title: "Resizable Layout",
+    tagline: "Animated, Collapsible React Panels",
     description:
-      "Pica AI Assistant integrates with your ERP POS system to enhance customer support. It provides real-time chat and product recommendations for medical and supplement sales teams.",
+      "A resizable and collapsible layout built with react-resizable-panels. It offers smooth animations, saves panel sizes to cookies, and stays consistent after refresh.",
+    urls: {
+      preview: "https://react-animated-resizable-layout.vercel.app",
+      github: "https://github.com/htetaunglin-coder/react-resizable-layout",
+    },
     cover: {
-      light: "pica-ai-assistant-light_ccykei.png",
-      dark: "pica-ai-assistant-dark_mq3fqr.png",
+      light: "resizable-layout-light_hk3pdt.png",
+      dark: "resizable-layout-dark_pqjqwz.png",
     },
     images: [
       {
-        id: "pica-ai-assistant-preview-image-1",
-        alt: "pica ai assistant sales chart conversation preview",
+        id: "resizable-layout-preview-image-1",
+        alt: "resizable layout home page preview",
         src: {
-          light: "pica-ai-assistant-preview-light-1.png",
-          dark: "pica-ai-assistant-preview-dark-1.png",
+          light: "resizable-layout-preview-light-1.png",
+          dark: "resizable-layout-preview-dark-1.png",
         },
       },
       {
-        id: "pica-ai-assistant-preview-image-2",
-        alt: "pica ai assistant agent page preview",
+        id: "resizable-layout-preview-image-2",
+        alt: "resizable layout component preview",
         src: {
-          light: "pica-ai-assistant-preview-light-2.png",
-          dark: "pica-ai-assistant-preview-dark-2.png",
+          light: "resizable-layout-preview-light-2.png",
+          dark: "resizable-layout-preview-dark-2.png",
         },
       },
       {
-        id: "pica-ai-assistant-preview-image-3",
-        alt: "pica ai assistant product images conversation preview",
+        id: "resizable-layout-preview-image-3",
+        alt: "resizable layout component preview",
         src: {
-          light: "pica-ai-assistant-preview-light-3.png",
-          dark: "pica-ai-assistant-preview-dark-3.png",
+          light: "resizable-layout-preview-light-3.png",
+          dark: "resizable-layout-preview-dark-3.png",
         },
       },
     ],
-    teamMemberIds: ["sann_ko_ko", "wai_yan_phone_aant", "htet_aung_lin"],
+    personalProject: true,
+    teamMemberIds: ["htet_aung_lin"],
     timeline: {
-      startDate: new Date(2025, 8, 25),
+      startDate: new Date(2025, 7, 19),
       status: "on_going",
     },
     techStacks: [
       { icon: Icons.nextjs, iconSize: "lg", title: "Next.js" },
       { icon: Icons.typescript, iconSize: "md", title: "Typescript" },
-      { icon: Icons.zustand, iconSize: "lg", title: "Zustand" },
       { icon: Icons.tailwindcss, iconSize: "lg", title: "Tailwind CSS" },
-      { icon: Icons.reactQuery, iconSize: "lg", title: "React Query" },
-      { icon: Icons.mijnui, iconSize: "md", title: "MijnUI" },
-      { icon: Icons.framerMotion, iconSize: "md", title: "Framer Motion" },
     ],
     contribution:
-      "I built the chat frontend in Next.js for an assistant that lets teams talk to their ERP data: message streaming, charts and product cards in the chat, and auth token rotation.",
+      "I built this open-source layout: collapsible, animated panels that keep their size after a refresh, render on the server without hydration mismatches, and install with the shadcn CLI.",
     detail:
-      "Pica AI Assistant is a chat app that connects with ERP systems to make customer support and sales conversations faster and easier. The main goal is to let users **talk directly with their data**, from checking revenue to getting product suggestions.\n\nThe chat supports **charts, images, product cards**, and **documents**, making it more visual and interactive.\n\nI built the **frontend with Next.js**, designed the chat interface, and implemented **message streaming and AI responses**.\n\nSince both **authentication and AI requests** are managed by an external API, I wrote my own **auth token rotation and streaming logic** using Zustand for state management.\n\nWhen I worked on it, it was in **beta**, with features like agent chat and file uploads built but not yet released.",
+      "This layout shows how to build **collapsible, animated panels** that remember their size and state. It helps developers struggling with **react-resizable-panels** animations.\n\nIt uses **server-side rendering** to avoid hydration mismatches and stores panel sizes in **cookies** for persistence. Panels are collapsible and controllable from anywhere in the tree.\n\nThe code is **open source** and can be installed via the **shadcn CLI**. It's well-documented and ready for reuse in other projects.",
   },
   {
     id: "mijnui",
@@ -428,62 +485,6 @@ export const PROJECT_DATA: ProjectItem[] = [
       "I built the React and Tailwind version of this component library: 25+ accessible components on Radix primitives, with flexible variants and an unstyled mode. Used in Pica AI Assistant.",
     detail:
       "MijnUI is a component library made for teams to build consistent interfaces faster. It started as a shared collection for internal projects and later became a standalone library.\n\nMijnUI can be used as an **npm package** or copied directly into a project. It focuses on **flexible variants and customization**, with **per-element className props** and an **unstyled mode** for full control.\n\nI developed the **React and Tailwind version**, while the Laravel version is still in progress. MijnUI uses **Radix primitives** and a **compound component design** for flexibility.\n\nCurrently, it includes over **25 essential components** like inputs, selects, dialogs, tabs, and accordions. The **copy-paste** option is stable for production use, while the npm package is still in beta.\n\nWe already use MijnUI in **Pica AI Assistant** and **PDF template editor** projects.",
-  },
-  {
-    id: "resizable-layout",
-    title: "Resizable Layout",
-    tagline: "Animated, Collapsible React Panels",
-    description:
-      "A resizable and collapsible layout built with react-resizable-panels. It offers smooth animations, saves panel sizes to cookies, and stays consistent after refresh.",
-    urls: {
-      preview: "https://react-animated-resizable-layout.vercel.app",
-      github: "https://github.com/htetaunglin-coder/react-resizable-layout",
-    },
-    cover: {
-      light: "resizable-layout-light_hk3pdt.png",
-      dark: "resizable-layout-dark_pqjqwz.png",
-    },
-    images: [
-      {
-        id: "resizable-layout-preview-image-1",
-        alt: "resizable layout home page preview",
-        src: {
-          light: "resizable-layout-preview-light-1.png",
-          dark: "resizable-layout-preview-dark-1.png",
-        },
-      },
-      {
-        id: "resizable-layout-preview-image-2",
-        alt: "resizable layout component preview",
-        src: {
-          light: "resizable-layout-preview-light-2.png",
-          dark: "resizable-layout-preview-dark-2.png",
-        },
-      },
-      {
-        id: "resizable-layout-preview-image-3",
-        alt: "resizable layout component preview",
-        src: {
-          light: "resizable-layout-preview-light-3.png",
-          dark: "resizable-layout-preview-dark-3.png",
-        },
-      },
-    ],
-    personalProject: true,
-    teamMemberIds: ["htet_aung_lin"],
-    timeline: {
-      startDate: new Date(2025, 7, 19),
-      status: "on_going",
-    },
-    techStacks: [
-      { icon: Icons.nextjs, iconSize: "lg", title: "Next.js" },
-      { icon: Icons.typescript, iconSize: "md", title: "Typescript" },
-      { icon: Icons.tailwindcss, iconSize: "lg", title: "Tailwind CSS" },
-    ],
-    contribution:
-      "I built this open-source layout: collapsible, animated panels that keep their size after a refresh, render on the server without hydration mismatches, and install with the shadcn CLI.",
-    detail:
-      "This layout shows how to build **collapsible, animated panels** that remember their size and state. It helps developers struggling with **react-resizable-panels** animations.\n\nIt uses **server-side rendering** to avoid hydration mismatches and stores panel sizes in **cookies** for persistence. Panels are collapsible and controllable from anywhere in the tree.\n\nThe code is **open source** and can be installed via the **shadcn CLI**. It's well-documented and ready for reuse in other projects.",
   },
   {
     id: "cobalt-clone",
