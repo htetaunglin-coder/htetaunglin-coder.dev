@@ -44,6 +44,11 @@ export const TEAM_MEMBERS = {
     name: "Aaron Htun",
     avatar: "aaron_htun.jpg",
   },
+  ar_kar_moe: {
+    id: "ar_kar_moe",
+    name: "Ar Kar Moe",
+    avatar: "",
+  },
 } as const;
 
 export type TeamMemberId = keyof typeof TEAM_MEMBERS;
@@ -56,11 +61,19 @@ export type TechStack = {
 
 export type GalleryScreen = {
   id: string;
-  /** A Cloudinary public id. */
-  src: string;
+  /** A Cloudinary public id, or one per theme. */
+  src: ProductImage;
+  alt: string;
+  caption?: string;
+  device: "desktop" | "mobile";
+};
+
+export type ProjectVideo = {
+  title: string;
+  /** A Cloudinary video public id, or one per theme: silent, 16:10. */
+  src: ProductImage;
   alt: string;
   caption: string;
-  device: "desktop" | "mobile";
 };
 
 export type GalleryGroup = {
@@ -88,6 +101,9 @@ export type ProjectItem = {
     alt: string;
     src: ProductImage;
   }[];
+
+  /** Short silent clips, one per feature, shown above the screens. */
+  videos?: ProjectVideo[];
 
   /** Every screen of the project, grouped by flow. Shown under Details. */
   gallery?: GalleryGroup[];
@@ -364,6 +380,188 @@ export const PROJECT_DATA: ProjectItem[] = [
       "I did the design and the build: 16 home page variants, then a full Next.js store with search, bag, checkout and order tracking.",
     detail:
       'A clothing brand asked to see an e-commerce sample before they signed. I had none to show, so I made one. **Mesa is a made-up brand**, and every page says it is a concept.\n\nI tried **16 home page variants** before I picked one. The idea that stayed: **one size control**. Pick your size once, and the grid, the product pages and the bag all use it. Pieces that are sold out in your size go away.\n\nSearch knows that "pants" and "jeans" mean trousers, and it matches color and fabric. The bag shows how much more you need for free shipping. Track order, shipping and returns are real pages that say honestly that the store is not open yet.\n\nPhotos are free stock photos that stand in for the brand\'s own shoot.',
+  },
+  {
+    id: "blocks",
+    title: "Blocks",
+    tagline: "AI Block Editor",
+    description:
+      "A block-based document editor with AI built in: write with slash commands, ask the AI to write, rewrite or draw a chart, then publish the page.",
+    cover: {
+      light: "blocks-cover-purple-light_xfzxbi.jpg",
+      dark: "blocks-cover-purple_ttdoid.jpg",
+    },
+    images: [
+      {
+        id: "blocks-image-1",
+        alt: "A Blocks document with a cover, an icon and a stacked bar chart",
+        src: {
+          light: "blocks-doc-light_rngzst.jpg",
+          dark: "blocks-doc_slmtst.jpg",
+        },
+      },
+      {
+        id: "blocks-image-2",
+        alt: "The AI wrote a chart of monthly sign-ups into a new note",
+        src: {
+          light: "blocks-ai-write-done-light_pn6agi.jpg",
+          dark: "blocks-ai-write-done_k5krms.jpg",
+        },
+      },
+      {
+        id: "blocks-image-3",
+        alt: "The Blocks home page with favorites, recent documents and spaces",
+        src: {
+          light: "blocks-dashboard-light_n24ppa.jpg",
+          dark: "blocks-dashboard_wvlxte.jpg",
+        },
+      },
+    ],
+    videos: [
+      {
+        title: "Ask for a report",
+        src: {
+          light: "blocks-ai-write-light_lknrnp",
+          dark: "blocks-ai-write_zopn4w",
+        },
+        alt: "The AI writes a Q4 summary into a new note, then adds a bar chart of revenue by region",
+        caption:
+          "One prompt gives a heading, a summary, bullets and a bar chart. It stays only if you accept it.",
+      },
+      {
+        title: "Ask for a donut chart",
+        src: {
+          light: "blocks-ai-donut-light_rjglcj",
+          dark: "blocks-ai-donut_aslxyt",
+        },
+        alt: "The AI adds a donut chart of customers by plan, with a total in the middle",
+        caption: "Each prompt adds to the same note, under the last answer.",
+      },
+      {
+        title: "Ask for a line chart",
+        src: {
+          light: "blocks-ai-line-light_canvwu",
+          dark: "blocks-ai-line_dfyxby",
+        },
+        alt: "The AI adds a line chart of weekly active users over the year",
+        caption: "A chart is a block, so you can edit it later.",
+      },
+      {
+        title: "Edit with your own words",
+        src: {
+          light: "blocks-ai-edit-light_a3kqec",
+          dark: "blocks-ai-edit_uhuckv",
+        },
+        alt: "A paragraph is rewritten in place from a custom instruction, then accepted",
+        caption:
+          "Select a block, write what you want, and the new text streams in place.",
+      },
+    ],
+    gallery: [
+      {
+        title: "Documents",
+        screens: [
+          {
+            id: "blocks-doc",
+            src: {
+              light: "blocks-doc-light_rngzst.jpg",
+              dark: "blocks-doc_slmtst.jpg",
+            },
+            alt: "A document with a cover, an icon, a title and a stacked bar chart",
+            caption: "A document with a cover, an icon and a chart block.",
+            device: "desktop",
+          },
+          {
+            id: "blocks-doc-blocks",
+            src: {
+              light: "blocks-doc-blocks-light_vppozt.jpg",
+              dark: "blocks-doc-blocks_ew7cn0.jpg",
+            },
+            alt: "A document with a table, a checklist and a quote",
+            caption: "Tables, checklists, quotes and code blocks.",
+            device: "desktop",
+          },
+          {
+            id: "blocks-slash",
+            src: {
+              light: "blocks-slash-light_kes4wt.jpg",
+              dark: "blocks-slash_xgkely.jpg",
+            },
+            alt: "The slash menu open in an empty note",
+            caption: "Type / to add any block.",
+            device: "desktop",
+          },
+        ],
+      },
+      {
+        title: "Organize",
+        screens: [
+          {
+            id: "blocks-dashboard",
+            src: {
+              light: "blocks-dashboard-light_n24ppa.jpg",
+              dark: "blocks-dashboard_wvlxte.jpg",
+            },
+            alt: "The home page with favorites, recent documents and spaces",
+            caption: "Home shows favorites, recent documents and spaces.",
+            device: "desktop",
+          },
+          {
+            id: "blocks-search",
+            src: {
+              light: "blocks-search-light_u7jfsl.jpg",
+              dark: "blocks-search_ziwzol.jpg",
+            },
+            alt: "The search dialog with results for a query",
+            caption: "Cmd+K searches every document.",
+            device: "desktop",
+          },
+          {
+            id: "blocks-settings",
+            src: {
+              light: "blocks-settings-light_hcrfqr.jpg",
+              dark: "blocks-settings_eqvtcv.jpg",
+            },
+            alt: "Settings with theme presets",
+            caption: "Five theme presets, in light and dark.",
+            device: "desktop",
+          },
+        ],
+      },
+      {
+        title: "Landing page",
+        screens: [
+          {
+            id: "blocks-landing",
+            src: {
+              light: "blocks-landing-light_kryho4.jpg",
+              dark: "blocks-landing_rr7lud.jpg",
+            },
+            alt: "The landing page",
+            device: "desktop",
+          },
+        ],
+      },
+    ],
+    teamMemberIds: ["htet_aung_lin", "ar_kar_moe"],
+    timeline: {
+      startDate: new Date(2026, 0, 11),
+      endDate: new Date(2026, 4, 8),
+      status: "completed",
+    },
+    techStacks: [
+      { icon: Icons.nextjs, iconSize: "lg", title: "Next.js" },
+      { icon: Icons.typescript, iconSize: "md", title: "Typescript" },
+      { icon: Icons.tailwindcss, iconSize: "lg", title: "Tailwind CSS" },
+      { icon: Icons.zustand, iconSize: "md", title: "Zustand" },
+      { icon: Icons.reactQuery, iconSize: "md", title: "React Query" },
+      { icon: Icons.mijnui, iconSize: "md", title: "MijnUI" },
+      { icon: Icons.framerMotion, iconSize: "md", title: "Framer Motion" },
+    ],
+    contribution:
+      "I built most of the frontend: the block editor, the AI write and edit panels with streaming, the chart block, spaces, search, trash, publish and PDF export.",
+    detail:
+      "Blocks is a **block-based document editor** I built at work with one teammate. Every line is a block: headings, lists, checklists, tables, code, images, video and charts. Type **/** to add one.\n\nThe AI works inside the editor. **Cmd+J** asks it to write; **Cmd+Shift+J** improves, fixes, shortens or expands the block you are in. The answer **streams into the page**, and nothing stays until you accept it. Ask for numbers and it writes a **chart block** (bar, line, area, pie, donut or radial) that you can edit later.\n\nDocuments live in **spaces**, with favorites, Cmd+K search, a trash, five theme presets, **PDF export** and a **publish** button that makes a read-only page.",
   },
   {
     id: "resizable-layout",

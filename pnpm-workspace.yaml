@@ -1,0 +1,2 @@
+patchedDependencies:
+  react-photo-view@1.2.7: patches/react-photo-view@1.2.7.patch

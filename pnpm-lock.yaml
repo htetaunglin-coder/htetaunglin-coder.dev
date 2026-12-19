@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  react-photo-view@1.2.7:
+    hash: 1cbb4f340603f6dc3849b8b5993fbfbf6bc35009b9fdfd7776546b6872074a5d
+    path: patches/react-photo-view@1.2.7.patch
+
 importers:
 
   .:
@@ -166,7 +171,7 @@ importers:
         version: 10.1.0(@types/react@19.2.2)(react@19.2.1)
       react-photo-view:
         specifier: ^1.2.7
-        version: 1.2.7(react-dom@19.2.1(react@19.2.1))(react@19.2.1)
+        version: 1.2.7(patch_hash=1cbb4f340603f6dc3849b8b5993fbfbf6bc35009b9fdfd7776546b6872074a5d)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)
       react-textarea-autosize:
         specifier: ^8.5.9
         version: 8.5.9(@types/react@19.2.2)(react@19.2.1)
@@ -10337,7 +10342,7 @@ snapshots:
       react: 19.2.1
       react-dom: 19.2.1(react@19.2.1)
 
-  react-photo-view@1.2.7(react-dom@19.2.1(react@19.2.1))(react@19.2.1):
+  react-photo-view@1.2.7(patch_hash=1cbb4f340603f6dc3849b8b5993fbfbf6bc35009b9fdfd7776546b6872074a5d)(react-dom@19.2.1(react@19.2.1))(react@19.2.1):
     dependencies:
       react: 19.2.1
       react-dom: 19.2.1(react@19.2.1)

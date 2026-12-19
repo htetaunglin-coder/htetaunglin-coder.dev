@@ -24,7 +24,7 @@ export const ThemeImage = ({
   ...props
 }: ThemeImageProps) => {
   const [mounted, setMounted] = useState(false);
-  const { theme } = useTheme();
+  const { resolvedTheme } = useTheme();
 
   useEffect(() => {
     setMounted(true);
@@ -32,7 +32,7 @@ export const ThemeImage = ({
 
   // Render a deterministic light image during SSR, then switch after hydration
   // if the active client theme is dark.
-  const src = mounted && theme === "dark" ? darkSrc : lightSrc;
+  const src = mounted && resolvedTheme === "dark" ? darkSrc : lightSrc;
 
   return (
     <CloudinaryImage

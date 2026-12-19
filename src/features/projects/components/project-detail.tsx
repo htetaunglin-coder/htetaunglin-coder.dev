@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { NavLink } from "@/components/ui/nav-link";
 import { cn, formatDate, formatDisplayUrl } from "@/lib/utils";
 import { getProjectTeamMembers, type ProjectItem } from "../data";
+import { ProjectDemo } from "./project-demo";
 import { ProjectGallery } from "./project-gallery";
 
 const ProjectDetail = ({ project }: { project: ProjectItem }) => {
@@ -145,6 +146,15 @@ const ProjectDetail = ({ project }: { project: ProjectItem }) => {
                 </NavLink>
               </Button>
             )}
+          </div>
+        </div>
+      )}
+
+      {project.videos && (
+        <div>
+          <h2 className="font-medium text-fg-default text-xl">Demo</h2>
+          <div className="mt-6">
+            <ProjectDemo videos={project.videos} />
           </div>
         </div>
       )}
