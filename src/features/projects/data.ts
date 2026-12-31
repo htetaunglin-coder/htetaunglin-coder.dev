@@ -685,6 +685,189 @@ export const PROJECT_DATA: ProjectItem[] = [
       "MijnUI is a component library made for teams to build consistent interfaces faster. It started as a shared collection for internal projects and later became a standalone library.\n\nMijnUI can be used as an **npm package** or copied directly into a project. It focuses on **flexible variants and customization**, with **per-element className props** and an **unstyled mode** for full control.\n\nI developed the **React and Tailwind version**, while the Laravel version is still in progress. MijnUI uses **Radix primitives** and a **compound component design** for flexibility.\n\nCurrently, it includes over **25 essential components** like inputs, selects, dialogs, tabs, and accordions. The **copy-paste** option is stable for production use, while the npm package is still in beta.\n\nWe already use MijnUI in **Pica AI Assistant** and **PDF template editor** projects.",
   },
   {
+    id: "mijnui-dashboard",
+    title: "MijnUI Dashboard",
+    tagline: "Admin Dashboard Template",
+    description:
+      "An admin dashboard template that shows MijnUI in a full app: charts, a product table, a form and a kanban board, in light and dark.",
+    urls: {
+      preview: "https://mijnui-dashboard-template.vercel.app",
+      github: "https://github.com/mijn-ui/dashboard-template",
+    },
+    role: "Designer and Frontend Developer",
+    cover: {
+      light: "mijnui-dashboard-cover-purple-light_asj51f.jpg",
+      dark: "mijnui-dashboard-cover-purple-dark_h73rxo.jpg",
+    },
+    images: [
+      {
+        id: "mijnui-dashboard-image-1",
+        alt: "The overview page with four numbers, a bar chart and recent sales",
+        src: {
+          light: "mijnui-dashboard-overview-light_souftw.jpg",
+          dark: "mijnui-dashboard-overview-dark_ackmrx.jpg",
+        },
+      },
+      {
+        id: "mijnui-dashboard-image-2",
+        alt: "A table of products with a search box, a category filter and pages",
+        src: {
+          light: "mijnui-dashboard-products-light_udxa3x.jpg",
+          dark: "mijnui-dashboard-products-dark_gobt17.jpg",
+        },
+      },
+      {
+        id: "mijnui-dashboard-image-3",
+        alt: "A kanban board with a Todo and a Done column",
+        src: {
+          light: "mijnui-dashboard-kanban-light_sjqr5v.jpg",
+          dark: "mijnui-dashboard-kanban-dark_bhnhvm.jpg",
+        },
+      },
+    ],
+    gallery: [
+      {
+        title: "Desktop",
+        screens: [
+          {
+            id: "mijnui-dashboard-overview",
+            src: {
+              light: "mijnui-dashboard-overview-light_souftw.jpg",
+              dark: "mijnui-dashboard-overview-dark_ackmrx.jpg",
+            },
+            alt: "The overview page with four numbers, a bar chart and recent sales",
+            caption: "The overview, with sample data.",
+            device: "desktop",
+          },
+          {
+            id: "mijnui-dashboard-sidebar",
+            src: {
+              light: "mijnui-dashboard-sidebar-light_ma9xfd.jpg",
+              dark: "mijnui-dashboard-sidebar-dark_ymd5xk.jpg",
+            },
+            alt: "The overview page with the sidebar open",
+            caption:
+              "The sidebar opens to a second level, and the page makes room for it.",
+            device: "desktop",
+          },
+          {
+            id: "mijnui-dashboard-charts",
+            src: {
+              light: "mijnui-dashboard-charts-light_m49z4z.jpg",
+              dark: "mijnui-dashboard-charts-dark_lssoem.jpg",
+            },
+            alt: "The lower part of the overview with an area chart and a donut chart",
+            caption: "Area and donut charts, in the same colors.",
+            device: "desktop",
+          },
+          {
+            id: "mijnui-dashboard-products",
+            src: {
+              light: "mijnui-dashboard-products-light_udxa3x.jpg",
+              dark: "mijnui-dashboard-products-dark_gobt17.jpg",
+            },
+            alt: "A table of products with a search box, a category filter and pages",
+            caption: "Search, filter and page stay in the URL.",
+            device: "desktop",
+          },
+          {
+            id: "mijnui-dashboard-new-product",
+            src: {
+              light: "mijnui-dashboard-new-product-light_hkgqbo.jpg",
+              dark: "mijnui-dashboard-new-product-dark_kuaraq.jpg",
+            },
+            alt: "A form to add a product with image upload, name, category, price and description",
+            caption: "The product form checks each field.",
+            device: "desktop",
+          },
+          {
+            id: "mijnui-dashboard-kanban",
+            src: {
+              light: "mijnui-dashboard-kanban-light_sjqr5v.jpg",
+              dark: "mijnui-dashboard-kanban-dark_bhnhvm.jpg",
+            },
+            alt: "A kanban board with a Todo and a Done column",
+            caption:
+              "Drag tasks and columns. The board is saved in your browser.",
+            device: "desktop",
+          },
+        ],
+      },
+      {
+        title: "Mobile",
+        screens: [
+          {
+            id: "mijnui-dashboard-mobile-overview",
+            src: {
+              light: "mijnui-dashboard-mobile-overview-light_t89phs.jpg",
+              dark: "mijnui-dashboard-mobile-overview-dark_fvzxqo.jpg",
+            },
+            alt: "The overview page on a phone",
+            caption: "Overview",
+            device: "mobile",
+          },
+          {
+            id: "mijnui-dashboard-mobile-menu",
+            src: {
+              light: "mijnui-dashboard-mobile-menu-light_xp2nrl.jpg",
+              dark: "mijnui-dashboard-mobile-menu-dark_q7gznp.jpg",
+            },
+            alt: "The sidebar open over the page on a phone",
+            caption: "Menu",
+            device: "mobile",
+          },
+          {
+            id: "mijnui-dashboard-mobile-products",
+            src: {
+              light: "mijnui-dashboard-mobile-products-light_tq7iyu.jpg",
+              dark: "mijnui-dashboard-mobile-products-dark_zr6we1.jpg",
+            },
+            alt: "The product table on a phone",
+            caption: "Products",
+            device: "mobile",
+          },
+          {
+            id: "mijnui-dashboard-mobile-new-product",
+            src: {
+              light: "mijnui-dashboard-mobile-new-product-light_jdgyun.jpg",
+              dark: "mijnui-dashboard-mobile-new-product-dark_iaahmb.jpg",
+            },
+            alt: "The product form on a phone",
+            caption: "New product",
+            device: "mobile",
+          },
+          {
+            id: "mijnui-dashboard-mobile-kanban",
+            src: {
+              light: "mijnui-dashboard-mobile-kanban-light_fsqq6k.jpg",
+              dark: "mijnui-dashboard-mobile-kanban-dark_d6f8ok.jpg",
+            },
+            alt: "The kanban board on a phone",
+            caption: "Kanban",
+            device: "mobile",
+          },
+        ],
+      },
+    ],
+    teamMemberIds: ["htet_aung_lin"],
+    timeline: {
+      startDate: new Date(2025, 0, 8),
+      endDate: new Date(2025, 0, 14),
+      status: "completed",
+    },
+    techStacks: [
+      { icon: Icons.nextjs, iconSize: "lg", title: "Next.js" },
+      { icon: Icons.typescript, iconSize: "md", title: "Typescript" },
+      { icon: Icons.tailwindcss, iconSize: "lg", title: "Tailwind CSS" },
+      { icon: Icons.mijnui, iconSize: "md", title: "MijnUI" },
+      { icon: Icons.zustand, iconSize: "md", title: "Zustand" },
+    ],
+    contribution:
+      "I took an open-source shadcn dashboard starter and rebuilt it with MijnUI in one week: a new two-level sidebar, a new navbar, light and dark colors, and a phone layout.",
+    detail:
+      "This template shows how **MijnUI** works in a full Next.js app. I made it in one week, while the library was still in beta.\n\nI started from **next-shadcn-dashboard-starter** by Kiranism, which already had the pages. I replaced most of its components with MijnUI and made a new layout. The **sidebar has two levels**: icons for the sections, then a list of pages. On a phone it slides over the page.\n\nThe charts still come from shadcn/ui, because MijnUI had no charts at that time. All the data is sample data. To look around, open the demo and continue with any email.",
+  },
+  {
     id: "cobalt-clone",
     title: "Cobalt Clone",
     tagline: "Next.js Landing Page",
