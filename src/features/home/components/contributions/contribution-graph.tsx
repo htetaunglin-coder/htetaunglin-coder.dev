@@ -1,69 +1,50 @@
 "use client";
 
-import dayjs from "dayjs";
-import { LoaderIcon } from "lucide-react";
+import dynamic from "next/dynamic";
 
 import {
   type Activity,
   ContributionGraph,
-  ContributionGraphBlock,
-  ContributionGraphCalendar,
   ContributionGraphFooter,
   ContributionGraphLegend,
   ContributionGraphTotalCount,
 } from "@/components/contribution-graph";
-import { Tooltip } from "@/components/tooltip-wrapper";
 
-const GithubContributionGraph = ({
+// Client-only. A year of day cells is 140 KB of markup with no text in it, which
+// buried the page text for agents that read the raw HTML. The total stays in it.
+const ContributionCalendar = dynamic(
+  () =>
+    import("./contribution-calendar").then(
+      (module) => module.ContributionCalendar
+    ),
+  { ssr: false, loading: () => <div className="h-[140px]" /> }
+);
+
+export function GithubContributionGraph({
   contributions,
 }: {
   contributions: Activity[];
-}) => (
-  <ContributionGraph
-    blockMargin={3}
-    blockSize={12}
-    className="w-full"
-    data={contributions}
-  >
-    <ContributionGraphCalendar className="py-2" title="GitHub Contributions">
-      {({ activity, dayIndex, weekIndex }) => (
-        <Tooltip
-          content={`${activity.count} contribution${activity.count > 1 ? "s" : ""} ${" "}
-                on ${dayjs(activity.date).format("DD.MM.YYYY")}`}
-          options={{
-            side: "top",
-          }}
-          portal
-        >
-          <g>
-            <ContributionGraphBlock
-              activity={activity}
-              dayIndex={dayIndex}
-              weekIndex={weekIndex}
-            />
-          </g>
-        </Tooltip>
-      )}
-    </ContributionGraphCalendar>
+}) {
+  return (
+    <ContributionGraph
+      blockMargin={3}
+      blockSize={12}
+      className="w-full"
+      data={contributions}
+    >
+      <ContributionCalendar />
 
-    <ContributionGraphFooter>
-      <ContributionGraphTotalCount>
-        {({ totalCount, year }) => (
-          <p className="text-fg-tertiary text-sm">
-            {totalCount.toLocaleString("en")} contributions in {year}.
-          </p>
-        )}
-      </ContributionGraphTotalCount>
+      <ContributionGraphFooter>
+        <ContributionGraphTotalCount>
+          {({ totalCount, year }) => (
+            <p className="text-fg-tertiary text-sm">
+              {totalCount.toLocaleString("en")} contributions in {year}.
+            </p>
+          )}
+        </ContributionGraphTotalCount>
 
-      <ContributionGraphLegend />
-    </ContributionGraphFooter>
-  </ContributionGraph>
-);
-
-const GitHubContributionFallback = () => (
-  <div className="flex h-[162px] w-full items-center justify-center">
-    <LoaderIcon className="animate-spin text-muted-foreground" />
-  </div>
-);
-
-export { GitHubContributionFallback, GithubContributionGraph };
+        <ContributionGraphLegend />
+      </ContributionGraphFooter>
+    </ContributionGraph>
+  );
+}
