@@ -120,6 +120,7 @@ Architecture and route map for `htetaunglin-coder.dev`. Verified against the cod
   - Sends via Resend; missing `RESEND_API_KEY` / `RESEND_TO_EMAIL_ADDRESS` returns a user-facing error rather than throwing
   - Every failure (KV, missing config, Resend) goes to Sentry with tag `feature: contact-form` and a `stage` tag. Resend returns errors instead of throwing, so the result's `error` must be checked
 - GitHub contribution graph data: `src/features/home/api/contribution.ts`
+  - The day cells (`contribution-calendar.tsx`) load in the browser only. They were 140 KB of the home page HTML and hold no text; the total and the legend stay in the HTML
 
 ## Content boundary (blog)
 
@@ -159,7 +160,16 @@ Architecture and route map for `htetaunglin-coder.dev`. Verified against the cod
 - Site config: `src/lib/site-config.ts` (`appUrl` falls back to `http://localhost:3000`)
 - Global metadata/OG: `src/app/layout.tsx`; JSON-LD helpers in `src/lib/structured-data.ts`
 - Sitemap/robots: `src/app/sitemap.ts`, `src/app/robots.ts`
-- `llms.txt`: `src/app/llms.txt/route.ts`, static. Projects, published skills and English posts come from their data files; the About block is written by hand, so update it when the role changes
+- `llms.txt`: `src/app/llms.txt/route.ts`, static. The text comes from `getSiteMarkdown()` in `src/app/md/site-markdown.ts`. Projects, published skills and English posts come from their data files; "When to use this site" and About are written by hand, so update them when the role or the kind of work changes
+
+## Agent readiness
+
+Scored by [Is Agentic](https://is-agentic.com), which runs Ora's checks. Run `pnpm agents:check` against a production build after a change to anything here.
+
+- **Markdown on request.** `rewrites` in `next.config.mjs` match `Accept: text/markdown`. `/` goes to `src/app/md/route.ts`, the same text as `llms.txt`. A path that nothing else serves goes to `src/app/md/not-found/route.ts`, a Markdown 404. That one is a `fallback` rewrite, so a real page can never get it. A wrong slug under `/blog/` or `/projects/` still gets the HTML 404, because the dynamic route matches first
+- **Both handlers must stay `force-dynamic`.** On a prerendered route, Vercel replaces the `Vary` header with Next's own list, and `Accept` is lost. `next start` does not do this, so a local check cannot catch it
+- **Text share of the home page.** Text must be more than 5% of the HTML after scripts, styles, header and footer are removed. Large inline SVGs break this: the traced Zustand icon alone was 194 KB, so it is a 3 KB `zustand.webp` now. Use an image file for a detailed icon
+- **Contact and privacy.** `/contact` and `/privacy` use `src/components/text-page.tsx`. They are for agents: `llms.txt` and the sitemap list them, and the header and footer do not link to them on purpose. Every claim on `/privacy` describes code, so change it in the same commit as a new service, cookie, limit or form
 
 ## i18n status
 

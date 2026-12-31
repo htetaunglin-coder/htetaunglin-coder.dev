@@ -27,6 +27,18 @@ export const MAIN_PAGES: readonly MainPageItem[] = [
   },
 ];
 
+export const CONTACT_PAGE: BaseLinkItem = {
+  id: "contact",
+  title: "Contact",
+  href: "/contact",
+};
+
+export const PRIVACY_PAGE: BaseLinkItem = {
+  id: "privacy",
+  title: "Privacy",
+  href: "/privacy",
+};
+
 /* -------------------------------------------------------------------------- */
 
 export type SideQuestItem = BaseLinkItem & {

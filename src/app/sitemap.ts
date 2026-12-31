@@ -1,5 +1,10 @@
 import type { MetadataRoute } from "next";
-import { DESIGN_SYSTEM_PAGE, SKILLS_PAGE } from "@/constants/navigation";
+import {
+  CONTACT_PAGE,
+  DESIGN_SYSTEM_PAGE,
+  PRIVACY_PAGE,
+  SKILLS_PAGE,
+} from "@/constants/navigation";
 import {
   BLOG_INDEX_ALTERNATES,
   postAlternates,
@@ -93,6 +98,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: url("/about"),
       changeFrequency: "monthly" as const,
       priority: 0.6,
+    },
+    {
+      url: url(CONTACT_PAGE.href),
+      changeFrequency: "yearly" as const,
+      priority: 0.5,
+    },
+    {
+      url: url(PRIVACY_PAGE.href),
+      changeFrequency: "yearly" as const,
+      priority: 0.2,
     },
     {
       url: url("/side-quests"),

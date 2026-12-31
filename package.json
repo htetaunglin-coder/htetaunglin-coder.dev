@@ -17,7 +17,8 @@
     "preview": "next build && next start",
     "types:check": "tsc --noEmit",
     "prepare": "husky",
-    "map:generate": "node scripts/generate-world-map.mjs"
+    "map:generate": "node scripts/generate-world-map.mjs",
+    "agents:check": "node scripts/check-agent-readiness.mjs"
   },
   "husky": {
     "hooks": {
