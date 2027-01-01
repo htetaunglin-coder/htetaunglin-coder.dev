@@ -36,6 +36,8 @@ type ExcalidrawBoardProps = {
   alt: string;
   previewWidth: number;
   previewHeight: number;
+  /** Set it on a board with photos: inverting the light preview turns them into negatives. */
+  hasDarkPreview?: boolean;
   children: ReactNode;
 };
 
@@ -45,6 +47,7 @@ export function ExcalidrawBoard({
   alt,
   previewWidth,
   previewHeight,
+  hasDarkPreview = false,
   children,
 }: ExcalidrawBoardProps) {
   const frameRef = useRef<HTMLDivElement>(null);
@@ -61,6 +64,24 @@ export function ExcalidrawBoard({
   const [isOpen, setIsOpen] = useState(false);
   const [inlineView, setInlineView] = useState<BoardView | null>(null);
   const [dialogView, setDialogView] = useState<BoardView | null>(null);
+  const previews = hasDarkPreview
+    ? [
+        {
+          src: `${basePath}.png`,
+          className: "mix-blend-darken dark:hidden",
+        },
+        {
+          src: `${basePath}-dark.png`,
+          className: "hidden mix-blend-lighten dark:block",
+        },
+      ]
+    : [
+        {
+          src: `${basePath}.png`,
+          className:
+            "mix-blend-darken dark:mix-blend-lighten dark:hue-rotate-180 dark:invert-[.93]",
+        },
+      ];
 
   function handleOpenChange(nextOpen: boolean) {
     setIsOpen(nextOpen);
@@ -74,23 +95,28 @@ export function ExcalidrawBoard({
           className="relative isolate overflow-hidden rounded-md border border-outline-secondary bg-bg-default"
           ref={frameRef}
         >
-          <Image
-            alt={alt}
-            className={cn(
-              "h-auto w-full mix-blend-darken duration-300 motion-reduce:transition-none dark:mix-blend-lighten dark:hue-rotate-180 dark:invert-[.93]",
-              inlineView && "opacity-0"
-            )}
-            height={previewHeight}
-            sizes="(min-width: 768px) 720px, 100vw"
-            src={`${basePath}.png`}
-            width={previewWidth}
-          />
+          {previews.map((preview) => (
+            <Image
+              alt={alt}
+              className={cn(
+                "h-auto w-full duration-300 motion-reduce:transition-none",
+                preview.className,
+                inlineView && "opacity-0"
+              )}
+              height={previewHeight}
+              key={preview.src}
+              sizes="(min-width: 768px) 720px, 100vw"
+              src={preview.src}
+              width={previewWidth}
+            />
+          ))}
           {hasMouse && isNearViewport ? (
             <div
               className={cn(
                 "absolute inset-0 duration-300 motion-reduce:transition-none",
                 !inlineView && "opacity-0"
               )}
+              onDoubleClickCapture={() => handleOpenChange(true)}
               onWheelCapture={keepPageScroll}
             >
               <ExcalidrawCanvas
