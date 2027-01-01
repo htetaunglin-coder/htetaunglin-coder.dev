@@ -34,7 +34,8 @@ export function postMetadata(locale: Locale, slug: string): Metadata {
   const ogImageUrl = ogImage(locale, {
     title: blog.title,
     description: blog.description,
-    imageUrl: blog.image.url,
+    // The card is always dark, so it takes the dark cover when there is one.
+    imageUrl: blog.image.dark_url ?? blog.image.url,
   });
 
   return {

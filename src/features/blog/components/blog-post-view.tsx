@@ -36,7 +36,15 @@ type BlogPostViewProps = {
 
 export const BlogPostView = ({ post, locale }: BlogPostViewProps) => {
   const Mdx = post.data.body;
-  const { banner } = post.data.image;
+  const { banner, url: coverUrl, dark_url: darkCoverUrl } = post.data.image;
+  // Both covers are in the HTML and CSS picks one, so dark mode never flashes
+  // the light cover. Lazy, because browsers skip lazy images that are hidden.
+  const covers = darkCoverUrl
+    ? [
+        { src: coverUrl, className: "dark:hidden" },
+        { src: darkCoverUrl, className: "hidden dark:block" },
+      ]
+    : [{ src: coverUrl, className: undefined }];
   const strings = BLOG_STRINGS[locale];
   const isBurmese = locale === "my";
 
@@ -86,21 +94,24 @@ export const BlogPostView = ({ post, locale }: BlogPostViewProps) => {
                 { "--banner-width": `${banner.zoom * 100}%` } as CSSProperties
               }
             >
-              <CloudinaryImage
-                alt={post.data.title}
-                className="object-cover"
-                data-nimg={1}
-                decoding="async"
-                fetchPriority="high"
-                fill
-                loading="eager"
-                src={post.data.image.url}
-                style={{
-                  color: "transparent",
-                  objectPosition: `50% ${banner.position}%`,
-                }}
-                title={post.data.title}
-              />
+              {covers.map(({ src, className }) => (
+                <CloudinaryImage
+                  alt={post.data.title}
+                  className={cn("object-cover", className)}
+                  data-nimg={1}
+                  decoding="async"
+                  fetchPriority="high"
+                  fill
+                  key={src}
+                  loading={darkCoverUrl ? "lazy" : "eager"}
+                  src={src}
+                  style={{
+                    color: "transparent",
+                    objectPosition: `50% ${banner.position}%`,
+                  }}
+                  title={post.data.title}
+                />
+              ))}
             </div>
           </figure>
           <div className="absolute top-0 left-0 z-[-1] h-[16rem] w-full bg-gradient-to-b from-bg-default/5 to-bg-default" />

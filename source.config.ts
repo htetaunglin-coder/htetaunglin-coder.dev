@@ -23,6 +23,7 @@ export const blog = defineCollections({
     tags: z.array(z.string()).optional(),
     image: z.object({
       url: z.string(),
+      dark_url: z.string().optional(),
       author_name: z.string(),
       author_link: z.url(),
       banner: z
