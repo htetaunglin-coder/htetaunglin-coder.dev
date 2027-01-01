@@ -25,6 +25,8 @@ export async function GET(request: Request) {
   const coverImage = getCldImageUrl({
     src: imageUrl ? imageUrl : "htet_aung_lin.jpg",
     width: 360,
+    height: 630,
+    crop: "fill",
   });
 
   return new ImageResponse(
@@ -52,22 +54,6 @@ export async function GET(request: Request) {
           background: "linear-gradient(to right, #151515, #15151533)",
           top: "0",
           right: "0",
-        }}
-      />
-
-      <div
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          width: "1200px",
-          height: "630px",
-          backgroundImage: `url("https://grainy-gradients.vercel.app/noise.svg")`,
-          opacity: 0.15,
-          pointerEvents: "none",
-          zIndex: 50,
         }}
       />
 
